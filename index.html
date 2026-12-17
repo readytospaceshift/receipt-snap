@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#2c1810" />
+<meta name="theme-color" content="#1E191B" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
@@ -14,49 +14,55 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+  /* Palette (locked): "Burgundy & Antique Gold" on the Dark Wine Room.
+     --gold now carries the BURGUNDY role (fills / selected states);
+     --gold-dark / --gold-light carry the ANTIQUE GOLD roles (trim,
+     rings, links, headline italic). No pink/rose tints anywhere. */
   :root{
-    --bg:#FBF5EA;
-    --bg2:#F3EAD9;
+    --bg:#F7F3F1;
+    --bg2:#F1E9E6;
     --card:#FFFFFF;
-    --card2:#FFF9F0;
-    --ink:#2B1E14;
-    --muted:#6F5D4D;
-    --line:#E7DCC8;
-    --brown:#5C3D2E;
-    --brown2:#3E2A1F;
-    --gold:#B5502A;
-    --gold-dark:#96421F;
-    --gold-soft:#F7E2D4;
-    --client:#9A5B1F;
-    --client-bg:#FDF0DC;
+    --card2:#FBF7F4;
+    --ink:#2B2124;
+    --muted:#7C6E72;
+    --line:#E4D8D5;
+    --brown:#7A1E30;
+    --brown2:#2B2124;
+    --gold:#7A1E30;
+    --gold-dark:#96762F;
+    --gold-light:#96762F;
+    --gold-soft:#F1DDE1;
+    --client:#7A1E30;
+    --client-bg:#F1DDE1;
     --biz:#556B2F;
-    --biz-bg:#EEF3DF;
-    --personal:#6B5B7A;
-    --personal-bg:#EFEAF3;
+    --biz-bg:#EAEEDF;
+    --personal:#61546E;
+    --personal-bg:#EAE6EE;
     --danger:#A33B2E;
-    --shadow:0 10px 30px rgba(60,40,20,.10);
+    --shadow:0 10px 30px rgba(43,33,36,.10);
     --radius:20px;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#1C1610;
-      --bg2:#241C14;
-      --card:#2A2118;
-      --card2:#2F251A;
-      --ink:#F5EBDC;
-      --muted:#C9B8A3;
-      --line:#453729;
-      --brown:#D89B77;
-      --brown2:#F5EBDC;
-      --gold:#CD7046;
-      --gold-dark:#E59A6E;
-      --gold-soft:#432A1C;
-      --client:#E8B07A;
-      --client-bg:#3A2A18;
-      --biz:#B5C98A;
-      --biz-bg:#2A331E;
-      --personal:#C4B0D8;
-      --personal-bg:#2E2838;
+      --bg:#1E191B;
+      --bg2:#241E21;
+      --card:#292225;
+      --card2:#2E272B;
+      --ink:#F5EEEC;
+      --muted:#BFB2B6;
+      --line:#362E32;
+      --brown:#A62639;
+      --brown2:#F5EEEC;
+      --gold:#7A1E30;
+      --gold-dark:#B08D4C;
+      --gold-light:#D8BC7E;
+      --gold-soft:#2E151C;
+      --client:#D8BC7E;
+      --client-bg:#2E151C;
+      --biz:#A9BC8E;
+      --biz-bg:#272D1E;
+      --personal:#B4A6BC;
+      --personal-bg:#2B2733;
       --shadow:0 10px 30px rgba(0,0,0,.35);
     }
   }
@@ -81,34 +87,28 @@
     max-width:14ch;
   }
   .hero h1 em{font-style:italic; color:var(--gold-dark)}
-  .hero p.lede{font-size:1.08rem; color:var(--muted); max-width:58ch; margin:0}
-  .hero p.lede strong{color:var(--ink)}
-  .steps{display:block; margin-top:18px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:4px 18px; box-shadow:var(--shadow)}
-  .step{display:flex; align-items:center; gap:13px; padding:12px 0; font-size:.95rem; font-weight:500; color:var(--muted)}
-  .step + .step{border-top:1px solid var(--line)}
-  .step b{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-dark);display:grid;place-items:center;font-size:.85rem;font-weight:700;flex:0 0 auto;font-family:"Libre Baskerville",serif}
-  .step strong{color:var(--ink); font-weight:700}
+  .hero p.lede{font-size:.82rem; color:var(--muted); max-width:58ch; margin:0; font-weight:400; line-height:1.5}
   .answer{
-    margin-top:16px; background:var(--brown2); color:#FFF7E8; border-radius:14px;
+    margin-top:16px; background:var(--brown2); color:#F5EEEC; border-radius:14px;
     padding:12px 16px; box-shadow:none;
   }
-  @media (prefers-color-scheme: dark){ .answer{background:#332619; border:1px solid var(--line)} }
+  @media (prefers-color-scheme: dark){ .answer{background:#2E151C; border:1px solid var(--line)} }
   .answer h2{font-family:"Libre Baskerville",serif; margin:0 0 6px; font-size:.98rem; line-height:1.3; font-weight:400}
   .answer .short{font-size:1.02rem; margin:0 0 16px; opacity:.92}
-  .answer .short strong{color:#EBA87E}
+  .answer .short strong{color:#D8BC7E}
   .compare{display:grid; grid-template-columns:1fr 1fr; gap:12px}
   @media(max-width:640px){ .compare{grid-template-columns:1fr} }
   .compare article{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:14px; padding:16px}
   .compare h3{margin:0 0 6px; font-size:.95rem; letter-spacing:.02em}
   .compare h3 span{display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:3px 8px; border-radius:999px; margin-bottom:8px; display:block; width:fit-content}
-  .tag-yes{background:#DCE8C2; color:#33431A}
-  .tag-no{background:#EAD9F0; color:#4A3558}
+  .tag-yes{background:#C9D4B2; color:#33431A}
+  .tag-no{background:#B4A6BC; color:#2B2733}
   .compare p{margin:0; font-size:.93rem; opacity:.93}
   .answer .note{margin:14px 0 0; font-size:.9rem; opacity:.85; border-top:1px solid rgba(255,255,255,.16); padding-top:12px}
   .answer summary{cursor:pointer; list-style:none}
   .answer summary::-webkit-details-marker{display:none}
   .answer summary h2{margin:0; padding-right:30px; position:relative}
-  .answer summary h2::after{content:"▾"; position:absolute; right:2px; top:0; color:#EBA87E; transition:transform .2s ease}
+  .answer summary h2::after{content:"▾"; position:absolute; right:2px; top:0; color:#D8BC7E; transition:transform .2s ease}
   .answer[open] summary h2::after{transform:rotate(180deg)}
   .answer-body{margin-top:12px; font-size:.85rem}
   .answer-body .short{font-size:.9rem}
@@ -127,13 +127,15 @@
     border:0; border-radius:14px; padding:14px 16px; font:inherit; font-weight:800; cursor:pointer;
     display:inline-flex; align-items:center; justify-content:center; gap:10px; text-align:center;
   }
-  .btn-camera{background:var(--gold); color:#241A08; font-size:1.05rem; box-shadow:0 6px 16px rgba(185,151,91,.35)}
+  .btn-camera{background:var(--gold); color:#F5EEEC; font-size:1.05rem; box-shadow:0 6px 16px rgba(122,30,48,.35)}
   .btn-camera:hover{filter:brightness(1.05)}
   .btn-ghost{background:var(--card2); color:var(--ink); border:1.5px solid var(--line)}
-  .btn-brown{background:var(--brown); color:#FFF6E6; width:100%; font-size:1.02rem}
-  @media (prefers-color-scheme: dark){ .btn-brown{background:var(--gold); color:#241A08} }
+  .btn-brown{background:var(--gold); color:#F5EEEC; width:100%; font-size:1.02rem}
   .btn-small{padding:10px 14px; font-size:.92rem; border-radius:12px}
-  .drive-box{margin:14px 20px 0; border:1.5px dashed var(--line); border-radius:14px; background:var(--card2); padding:13px 14px}
+  .drive-box{margin:14px 20px 0; border:2px solid var(--gold); border-radius:16px; background:var(--gold-soft); padding:16px}
+  .drive-h{font-family:"Libre Baskerville",serif; margin:0 0 10px; font-size:1.12rem; line-height:1.25}
+  .keep-phone{display:flex; align-items:center; gap:8px; margin-top:10px; font-size:.9rem; font-weight:600; cursor:pointer}
+  .keep-phone input{width:18px; height:18px; accent-color:var(--gold); flex:0 0 auto}
   .drive-btn{width:100%}
   #driveConnectBtn[hidden], #driveStatus[hidden], #driveSyncBtn[hidden]{display:none}
   .drive-status{margin:0; font-size:.92rem; font-weight:700; display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px}
@@ -162,9 +164,8 @@
   .ocr-status[data-state="done"] .ocr-fill{background:var(--biz)}
   .ocr-detail{margin:8px 0 0; font-size:.88rem; color:var(--muted); line-height:1.45}
   .ocr-detail strong{color:var(--ink)}
-  input.autofilled, select.autofilled{border-color:var(--gold) !important; background:#FFF6D6 !important; box-shadow:0 0 0 3px var(--gold-soft)}
-  @media (prefers-color-scheme: dark){ input.autofilled{ background:#3D3118 !important } }
-  .auto-tag{display:none; font-size:.68rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; background:var(--gold); color:#241A08; padding:2px 7px; border-radius:999px; vertical-align:middle; margin-left:6px}
+  input.autofilled, select.autofilled{border-color:var(--gold) !important; background:var(--gold-soft) !important; box-shadow:0 0 0 3px var(--gold-soft)}
+  .auto-tag{display:none; font-size:.68rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; background:var(--gold); color:#F5EEEC; padding:2px 7px; border-radius:999px; vertical-align:middle; margin-left:6px}
   .auto-tag.show{display:inline-block}
 
   /* Line-item picker */
@@ -174,12 +175,11 @@
   .items p.intro{margin:0 0 10px; font-size:.88rem; color:var(--muted); line-height:1.45}
   .items-list{display:grid; gap:6px}
   .item-row{display:flex; align-items:center; gap:10px; width:100%; text-align:left; font:inherit; background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:9px 12px; cursor:pointer; min-height:44px; color:var(--ink)}
-  .item-row .item-check{width:20px;height:20px;border-radius:6px;border:2px solid var(--muted); flex:0 0 auto; display:grid; place-items:center; font-size:.78rem; font-weight:900; color:#241A08}
+  .item-row .item-check{width:20px;height:20px;border-radius:6px;border:2px solid var(--muted); flex:0 0 auto; display:grid; place-items:center; font-size:.78rem; font-weight:900; color:#F5EEEC}
   .item-row .item-check::after{content:"✓"; opacity:0}
-  .item-row[aria-pressed="true"]{border-color:var(--gold-dark); background:#FFF6D6}
-  .item-row[aria-pressed="true"] .item-check{background:var(--gold); border-color:var(--gold-dark)}
+  .item-row[aria-pressed="true"]{border-color:var(--gold); background:var(--gold-soft)}
+  .item-row[aria-pressed="true"] .item-check{background:var(--gold); border-color:var(--gold)}
   .item-row[aria-pressed="true"] .item-check::after{opacity:1}
-  @media (prefers-color-scheme: dark){ .item-row[aria-pressed="true"]{background:#3D3118} }
   .item-row .item-name{flex:1; font-weight:600; font-size:.94rem; overflow-wrap:anywhere}
   .item-row .item-price{font-weight:800; font-variant-numeric:tabular-nums}
   .items-total{margin:10px 0 0; font-size:.88rem; color:var(--muted); line-height:1.45}
@@ -210,6 +210,15 @@
   .bucket[data-bucket="personal"][aria-pressed="true"]{border-color:var(--personal); background:var(--personal-bg)}
   .client-field{display:none}
   .client-field.show{display:grid}
+  /* Choose-one block: the bucket decision, impossible to skim past */
+  .choose-one{background:var(--gold-soft); border:2px solid var(--gold); border-radius:16px; padding:16px}
+  .choose-one-title{font-family:"Libre Baskerville",serif; font-size:1.5rem; line-height:1.15; margin:0 0 10px; color:var(--gold-light)}
+  .choose-one.attention{outline:3px solid var(--gold-dark); outline-offset:2px}
+  .choose-one .bucket{background:var(--card)}
+  /* FAQ: quiet collapsible items at the very bottom of the page */
+  .faq{margin-top:26px}
+  .faq > h2{font-family:"Libre Baskerville",serif; font-size:1.35rem; margin:0}
+  .faq .answer{margin-top:10px}
   .form-msg{margin:0; font-size:.92rem; font-weight:700; color:var(--danger); display:none}
   .form-msg.show{display:block}
   .totals{margin-top:22px}
@@ -226,8 +235,7 @@
   .list-head p{margin:4px 0 0; color:var(--muted); font-size:.93rem}
   .filters{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
   .filter{border:1.5px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:9px 16px; font:inherit; font-weight:700; font-size:.92rem; cursor:pointer; min-height:44px}
-  .filter[aria-pressed="true"]{background:var(--brown); color:#FFF6E6; border-color:var(--brown)}
-  @media (prefers-color-scheme: dark){ .filter[aria-pressed="true"]{background:var(--gold); color:#241A08; border-color:var(--gold)} }
+  .filter[aria-pressed="true"]{background:var(--gold); color:#F5EEEC; border-color:var(--gold)}
   .receipts{display:grid; gap:10px; margin-top:14px}
   .receipt{
     background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px;
@@ -237,6 +245,7 @@
   .receipt img.thumb{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
   @media(max-width:480px){ .receipt img.thumb{width:52px;height:52px} }
   .receipt .no-thumb{width:64px;height:64px;border-radius:10px;background:var(--bg2); display:grid; place-items:center; font-family:"Libre Baskerville",serif; font-size:1.3rem; color:var(--muted)}
+  .receipt .no-thumb.drive-thumb{color:var(--gold-dark); font-size:1.5rem}
   @media(max-width:480px){ .receipt .no-thumb{width:52px;height:52px} }
   .receipt h3{margin:0; font-size:1rem}
   .receipt p.meta{margin:3px 0 0; font-size:.87rem; color:var(--muted)}
@@ -269,6 +278,11 @@
 <body>
 <main class="wrap">
 
+  <section class="hero">
+    <h1>Snap it. Sort it. <em>Stop dreading taxes.</em></h1>
+    <p class="lede">All you need is one photo at the register. Receipt Snap reads the store, total, and date and fills them in for you. You just choose a category, check what's included from the receipt, and save. All receipt photos will be saved in a Google Drive folder called Receipt Snap.</p>
+  </section>
+
   <section class="snap" aria-labelledby="snap-h">
     <div class="snap-head">
       <h2 id="snap-h">Add a receipt</h2>
@@ -285,15 +299,17 @@
     <input type="file" id="fileInput2" accept="image/*" hidden>
 
     <div class="drive-box" id="driveBox">
+      <h3 class="drive-h">Back up your receipts to Google Drive</h3>
       <button type="button" class="btn btn-ghost drive-btn" id="driveConnectBtn">Save photos to Google Drive</button>
-      <p class="drive-status" id="driveStatus" hidden><span>Drive connected ✓ — photos will save to your “Receipt Snap” folder.</span><button type="button" class="drive-link" id="driveSyncBtn" hidden>Sync now</button><button type="button" class="drive-link" id="driveDisconnectBtn">Disconnect</button></p>
-      <p class="drive-note">The photo is the proof, so the paper can be recycled — Drive keeps a copy in your own Google Drive, on top of the one saved on this phone.</p>
+      <p class="drive-status" id="driveStatus" hidden><span>Drive connected ✓ — photos save automatically to your “Receipt Snap” folder.</span><button type="button" class="drive-link" id="driveSyncBtn" hidden>Sync now</button><button type="button" class="drive-link" id="driveDisconnectBtn">Disconnect</button></p>
+      <p class="drive-note">Connect once and approve, and the app creates a folder called “Receipt Snap” in your own Google Drive — every receipt photo you save goes there automatically. The photo is the proof, so the paper can be recycled once it's backed up. Not connected yet? Photos wait safely on this phone and sync as soon as you connect.</p>
     </div>
 
     <div class="preview" id="preview">
       <img id="previewImg" alt="Photo of the receipt you just added">
       <div>
         <p id="previewText"><strong>Photo attached.</strong><br>Reading it now — give it a few seconds…</p>
+        <label class="keep-phone"><input type="checkbox" id="keepPhone"> Also save a copy on this phone</label>
         <button type="button" id="removePhoto">Remove photo</button>
       </div>
     </div>
@@ -309,11 +325,11 @@
     </div>
 
     <form class="receipt-form" id="receiptForm" novalidate>
-      <div>
-        <label class="field" style="margin-bottom:8px">Which bucket? <span class="hint">This one tap does most of the sorting.</span></label>
+      <div class="choose-one" id="bucketBlock">
+        <h3 class="choose-one-title">Choose one</h3>
         <div class="buckets" role="group" aria-label="Receipt bucket">
           <button type="button" class="bucket" data-bucket="client" aria-pressed="false"><strong>Client</strong><small>Client pays you back at cost</small></button>
-          <button type="button" class="bucket" data-bucket="business" aria-pressed="true"><strong>Business deduction</strong><small>Business cost — lowers your taxes</small></button>
+          <button type="button" class="bucket" data-bucket="business" aria-pressed="false"><strong>Business deduction</strong><small>Business cost — lowers your taxes</small></button>
           <button type="button" class="bucket" data-bucket="personal" aria-pressed="false"><strong>Personal</strong><small>Your money, your records</small></button>
         </div>
       </div>
@@ -360,35 +376,6 @@
       <p style="margin:0; font-size:.85rem; color:var(--muted); text-align:center">Auto-fill is a best guess — crumpled or faded receipts can read wrong, so a 2-second check before you save is worth it.</p>
     </form>
   </section>
-
-  <section class="hero">
-    <h1>Snap it. Sort it. <em>Stop dreading taxes.</em></h1>
-    <p class="lede">At the register, take <strong>one photo</strong> — Receipt Snap now <strong>reads the store, total, and date off the picture</strong> and fills them in for you. You just check it, pick <strong>one bucket</strong>, and save. That's the whole habit.</p>
-    <div class="steps" aria-label="How it works">
-      <span class="step"><b>1</b><span><strong>Snap</strong> — we read the receipt</span></span>
-      <span class="step"><b>2</b><span><strong>Check it</strong> — tap items if only some count</span></span>
-      <span class="step"><b>3</b><span><strong>Export it</strong> — for your CPA</span></span>
-    </div>
-  </section>
-
-  <details class="answer">
-    <summary><h2 id="answer-h">“Do I even need personal receipts? I take the standard deduction.”</h2></summary>
-    <div class="answer-body">
-    <p class="short">Short answer: <strong>for taxes, mostly no — and that's fine.</strong> But your <em>business</em> receipts are a completely different story. They pay you even <em>with</em> the standard deduction.</p>
-    <div class="compare">
-      <article>
-        <h3><span class="tag-yes">Yes — always keep these</span>Business deductions</h3>
-        <p>These come off your business profit <strong>before</strong> taxes are figured — separate from, and on top of, your standard deduction. Every supply run, tool, subscription, and training lowers what you owe, including local taxes where they apply. This is the pile that saves you real money.</p>
-      </article>
-      <article>
-        <h3><span class="tag-no">Only if they beat the standard deduction</span>Personal deductions</h3>
-        <p>A “personal tax deduction” means an <em>itemized</em> expense — mortgage interest, big medical bills, charitable gifts, state &amp; local taxes. They only help if they add up to <strong>more</strong> than the standard deduction the IRS already gives you. For most people taking the standard deduction, they don't — so the Personal bucket here is for your own budgeting, returns, and warranties, not for your CPA.</p>
-      </article>
-    </div>
-    <p class="note">And client receipts? They're neither. If you bought bins for Aura's job and she pays you back at cost, that's a <strong>pass-through</strong> — not income, not a deduction. It just needs its own pile so it never gets mixed into either of the other two.</p>
-    </div>
-  </details>
-
 
   <section class="totals" aria-labelledby="totals-h">
     <h2 id="totals-h">Your piles so far</h2>
@@ -465,6 +452,57 @@
     </div>
   </section>
 
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">FAQ</h2>
+
+  <details class="answer">
+    <summary><h2 id="answer-h">“Do I even need personal receipts? I take the standard deduction.”</h2></summary>
+    <div class="answer-body">
+    <p class="short">Short answer: <strong>for taxes, mostly no — and that's fine.</strong> But your <em>business</em> receipts are a completely different story. They pay you even <em>with</em> the standard deduction.</p>
+    <div class="compare">
+      <article>
+        <h3><span class="tag-yes">Yes — always keep these</span>Business deductions</h3>
+        <p>These come off your business profit <strong>before</strong> taxes are figured — separate from, and on top of, your standard deduction. Every supply run, tool, subscription, and training lowers what you owe, including local taxes where they apply. This is the pile that saves you real money.</p>
+      </article>
+      <article>
+        <h3><span class="tag-no">Only if they beat the standard deduction</span>Personal deductions</h3>
+        <p>A “personal tax deduction” means an <em>itemized</em> expense — mortgage interest, big medical bills, charitable gifts, state &amp; local taxes. They only help if they add up to <strong>more</strong> than the standard deduction the IRS already gives you. For most people taking the standard deduction, they don't — so the Personal bucket here is for your own budgeting, returns, and warranties, not for your CPA.</p>
+      </article>
+    </div>
+    <p class="note">And client receipts? They're neither. If you bought bins for Aura's job and she pays you back at cost, that's a <strong>pass-through</strong> — not income, not a deduction. It just needs its own pile so it never gets mixed into either of the other two.</p>
+    </div>
+  </details>
+
+  <details class="answer">
+    <summary><h2>I lost the paper receipt. Is the photo enough?</h2></summary>
+    <div class="answer-body">
+    <p class="short">Yes. A clear photo of a receipt counts as your record — that's the whole point of snapping it before the paper fades, tears, or vanishes. Make sure the store, date, and total are readable in the picture, then the paper can be recycled.</p>
+    </div>
+  </details>
+
+  <details class="answer">
+    <summary><h2>What if the app reads something wrong?</h2></summary>
+    <div class="answer-body">
+    <p class="short">It happens, especially with crumpled or faded receipts. Auto-fill is a best guess, so give the store, amount, and date a 2-second check and tap any box to fix it before you save.</p>
+    </div>
+  </details>
+
+  <details class="answer">
+    <summary><h2>Where do my receipt photos actually go?</h2></summary>
+    <div class="answer-body">
+    <p class="short">Straight to Google Drive. Receipt Snap keeps your receipt photos in a folder called Receipt Snap in your own Google Drive, so you can open them from a computer or anywhere you sign in. Right after you save a receipt, you can also choose to keep a copy on this phone if you want one there too.</p>
+    </div>
+  </details>
+
+  <details class="answer">
+    <summary><h2>What if only part of a receipt counts?</h2></summary>
+    <div class="answer-body">
+    <p class="short">Tap just the items that belong in the bucket you chose. The amount switches to those items plus their share of the receipt's tax, split by price. Leave everything untapped and the full receipt total stands.</p>
+    </div>
+  </details>
+
+  </section>
+
   <footer>One card for business, one photo per receipt, one bucket per purchase — that's the whole system.</footer>
 </main>
 
@@ -480,7 +518,7 @@
   var LABELS = { client:"Client", business:"Business deduction", personal:"Personal" };
 
   var receipts = [];
-  var currentBucket = "business";
+  var currentBucket = null; // no bucket is pre-chosen — the user must tap one
   var currentFilter = "all";
   var photoURL = null;
   var photoFile = null;
@@ -488,11 +526,12 @@
   var ocrBusy = false;
 
   // ---- Persistence (GitHub Pages build): entries survive leaving the page.
-  // Entry data (store, amount, bucket, items...) lives in localStorage.
-  // Receipt photos live in IndexedDB (database "receiptSnap", store
-  // "photos", keyed by entry id), compressed, so the real photo is still
-  // there after a reload. Everything stays on this device — nothing is
-  // uploaded or shared anywhere.
+  // Entry data (store, amount, bucket, items...) lives in localStorage
+  // on this device. Receipt photos are held in IndexedDB (database
+  // "receiptSnap", store "photos", keyed by entry id), compressed,
+  // only until their Google Drive upload succeeds — Drive is their
+  // home; after a successful upload the local copy is removed, unless
+  // the receipt opted into keeping a copy on this phone.
   var STORAGE_KEY = "receiptSnapEntries1";
   function saveEntries(){
     try{
@@ -789,11 +828,32 @@
         });
     }).catch(function(){ return false; });
   }
+  // Google Drive is the home for receipt photos. Once a photo is
+  // safely in Drive, drop the on-phone copy so receipt photos don't
+  // pile up on the phone — UNLESS the user ticked "Also save a copy
+  // on this phone" for that receipt (entry.keepOnPhone). The entry
+  // keeps its Drive file id, and the list shows an "in Drive" marker
+  // instead of a thumbnail. Only ever called AFTER an upload has
+  // succeeded — a failed or offline upload keeps the local copy as
+  // the pending record, so a photo is never lost.
+  function afterDriveUpload(entry){
+    if(!entry || entry.keepOnPhone) return;
+    if(receipts.indexOf(entry) === -1) return;
+    photoDelete(entry.id);
+    if(entry.photo){
+      try{ URL.revokeObjectURL(entry.photo); }catch(e){}
+      entry.photo = null;
+    }
+    render();
+  }
   function driveSyncEntry(entry){
     if(!entry || !entry.hasPhoto || entry.driveFileId) return Promise.resolve(false);
     return photoGet(entry.id).then(function(blob){
       if(!blob) return false;
-      return driveUploadPhoto(entry, blob);
+      return driveUploadPhoto(entry, blob).then(function(ok){
+        if(ok) afterDriveUpload(entry);
+        return ok;
+      });
     });
   }
   // Retry every entry whose photo never made it to Drive.
@@ -850,7 +910,7 @@
       try{ window.google.accounts.oauth2.revoke(tok, function(){}); }catch(e){}
     }
     renderDrive();
-    showToast("Drive disconnected. Photos already saved there stay there; new photos save on this phone only.");
+    showToast("Drive disconnected. Photos already saved there stay there; new photos wait on this phone until you reconnect.");
   });
 
   function todayStr(){
@@ -866,9 +926,11 @@
   function fillCategories(){
     var sel = $("fCategory");
     sel.innerHTML = "";
-    CATEGORIES[currentBucket].forEach(function(c){
-      var o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o);
-    });
+    if(currentBucket && CATEGORIES[currentBucket]){
+      CATEGORIES[currentBucket].forEach(function(c){
+        var o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o);
+      });
+    }
     $("clientField").classList.toggle("show", currentBucket === "client");
   }
 
@@ -877,6 +939,8 @@
     btn.addEventListener("click", function(){
       currentBucket = btn.getAttribute("data-bucket");
       bucketBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      var bb = $("bucketBlock");
+      if(bb) bb.classList.remove("attention");
       fillCategories();
     });
   });
@@ -961,7 +1025,10 @@
     {re:/whole foods/i, name:"Whole Foods"},
     {re:/best buy/i, name:"Best Buy"},
     {re:/staples/i, name:"Staples"},
-    {re:/office depot/i, name:"Office Depot"}
+    {re:/office depot/i, name:"Office Depot"},
+    {re:/publix/i, name:"Publix"},
+    {re:/fresh market/i, name:"The Fresh Market"},
+    {re:/rainbow blossom/i, name:"Rainbow Blossom"}
   ];
 
   function cleanVendorLine(line){
@@ -974,12 +1041,23 @@
     return s;
   }
 
+  // Repair common OCR glitches inside amounts before parsing:
+  // "45 . 67" / "45. 67" (stray spaces around the dot), "3,69" (comma
+  // read for the decimal point), and a price at the very end of a line
+  // whose dot vanished entirely ("Lemons 3 69 FA" -> "3.69"). The comma
+  // repair is safe for thousands separators: in "1,299.99" the comma is
+  // followed by three digits, so the two-digit rule never fires there.
+  function repairAmountText(str){
+    return String(str)
+      .replace(/(\d)\s+\.\s*(\d{2})\b/g, "$1.$2")
+      .replace(/(\d)\s*\.\s+(\d{2})\b/g, "$1.$2")
+      .replace(/(\d),(\d{2})\b/g, "$1.$2")
+      .replace(/(\d)\s(\d{2})(?=\s*[A-Za-z]{0,2}\s*$)/g, "$1.$2");
+  }
+
   function amountsIn(str){
     var out = [];
-    // Repair common OCR spacing glitches inside amounts: "45 . 67", "45. 67"
-    var s = String(str)
-      .replace(/(\d)\s+\.\s*(\d{2})\b/g, "$1.$2")
-      .replace(/(\d)\s*\.\s+(\d{2})\b/g, "$1.$2");
+    var s = repairAmountText(str);
     var re = /\$?\s*(\d{1,3}(?:,\d{3})*\.\d{2}|\d+\.\d{2})/g;
     var m;
     while((m = re.exec(s)) !== null){
@@ -989,7 +1067,10 @@
       if(isNaN(v) || v <= 0 || v >= 20000) continue;
       var before = s.slice(Math.max(0, m.index - 2), m.index);
       var after = s.slice(m.index + m[0].length, m.index + m[0].length + 2);
-      var neg = /[-(\u2013]/.test(before) || /^\s*-/.test(after);
+      // A trailing minus marks a discount ONLY when it stands alone
+      // (dash followed by space or end of line). "6.29-EA" is a price
+      // plus a mangled two-letter flag, not a negative amount.
+      var neg = /[-(\u2013]/.test(before) || /^\s*-(\s|$)/.test(after);
       out.push({ value: v, negative: neg });
     }
     return out;
@@ -1088,7 +1169,10 @@
     return { subtotal: subtotal, tax: tax };
   }
 
-  var NOT_ITEM_LINE = /(sub\s?-?\s*total|t[o0]ta[l1i]|sales\s*tax|\btax\b|\btip\b|gratuity|\bcash\b|change|tender|balance|amount\s*(due|paid)|visa|master\s?card|amex|discover|\bdebit\b|\bcredit\b|payment|thank|welcome|receipt|invoice|\border\b|store\s*#|\btel\b|phone|www\.|http|survey|savings|you\s*saved|discount|coupon|loyalty|points|\bcard\b|auth|approval|register|cashier|manager)/i;
+  // "tip" is excluded only as a gratuity label (line-initial or with a
+  // colon) — a bare \btip\b also killed real food like "Angus Tip Stk".
+  // Food-stamp / EBT payment lines are not items either.
+  var NOT_ITEM_LINE = /(sub\s?-?\s*total|t[o0]ta[l1i]|sales\s*tax|\btax\b|gratuity|^\s*tip\b|\btip\s*:|\bcash\b|change|tender|balance|amount\s*(due|paid)|visa|master\s?card|amex|discover|\bdebit\b|\bcredit\b|payment|food\s*stamps?|\bstamps?\b|\bebt\b|thank|welcome|receipt|invoice|\border\b|store\s*#|\btel\b|phone|www\.|http|survey|savings|you\s*saved|discount|coupon|loyalty|points|\bcard\b|auth|approval|register|cashier|manager)/i;
 
   function cleanItemName(raw){
     var s = String(raw || "").replace(/\s+/g, " ").trim();
@@ -1116,11 +1200,23 @@
       if(!amts.length) return;
       var price = amts[amts.length-1].value;
       if(total != null && price > total * 1.02) return;
-      // Item name = the line with its trailing price (and flag letter) stripped
-      var name = line.replace(/\$?\s*\d{1,3}(?:,\d{3})*\.\d{2}\s*[A-Za-z]?\s*-?\s*$/, "");
+      // Work on the amount-repaired line so a comma-decimal price
+      // ("3,69") strips out of the name just like a dotted one.
+      var rline = repairAmountText(line);
+      // Item name = the line with its trailing price stripped, including
+      // a two-letter flag (ALDI prints FA / FC — the old one-letter rule
+      // left "3.69 FA" sitting in the name), a dash-flag ("6.29-EA"),
+      // or a short junk token after the price ("2.99 74").
+      var name = rline.replace(/\$?\s*\d{1,3}(?:,\d{3})*\.\d{2}(?:\s*[~»-]?\s*[A-Za-z]{1,2}\d?)?(?:\s*-\s*[A-Za-z]{1,2})?(?:\s+\d{1,3})?\s*[~»]?\s*$/, "");
       name = name.replace(/^\s*\d+\s*[@xX]\s*\$?\s*\d+\.\d{2}\s+/, ""); // "2 @ 1.50 " quantity prefix
       name = name.replace(/\s+\d+\s*[@xX]\s*\$?\s*\d+\.\d{2}\s*$/, ""); // "Candles 2 @ 3.50" quantity suffix
       name = name.replace(/[*#]+/g, " ").replace(/\s+/g, " ").trim();
+      // Store SKU codes are not part of the name: a leading 5-6 digit
+      // code ("366022 Raw Honey"), or a junk OCR word in front of one
+      // ("will 366022 Raw Honey" — the junk word kept cleanItemName
+      // from ever reaching the code).
+      name = name.replace(/^\s*[A-Za-z]{1,5}\s+\d{5,6}\s+/, "");
+      name = name.replace(/^\s*\d{5,6}\s+/, "");
       name = cleanItemName(name);
       var letters = (name.match(/[A-Za-z]/g) || []).length;
       if(name.length < 2 || letters < 2) return;
@@ -1135,9 +1231,17 @@
     var lines = text.split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean);
     var result = { vendor:null, amount:null, date:null, items:[], tax:null, subtotal:null };
 
-    // Vendor: known store anywhere wins
+    // Vendor: the known-store match that appears EARLIEST in the text
+    // wins. The store name is printed at the top of the receipt; the old
+    // list-order rule let a stray "BP" buried in footer garbage beat
+    // the real store printed above it.
+    var bestPos = -1;
     for(var i=0;i<KNOWN_STORES.length;i++){
-      if(KNOWN_STORES[i].re.test(text)){ result.vendor = KNOWN_STORES[i].name; break; }
+      var sm = KNOWN_STORES[i].re.exec(text);
+      if(sm && (bestPos === -1 || sm.index < bestPos)){
+        bestPos = sm.index;
+        result.vendor = KNOWN_STORES[i].name;
+      }
     }
     if(!result.vendor){
       var skip = /(receipt|welcome|thank|invoice|order|store\s*#|tel|phone|www\.|http|\.com|street|\bst\b|\bave\b|\bblvd\b|\broad\b|\brd\b|suite|manager|cashier|survey)/i;
@@ -1302,6 +1406,73 @@
     $("itemsTotal").textContent = "";
   }
 
+  // Clean a photo up for the reader: grayscale, a percentile contrast
+  // stretch, and a contrast push, at (or near) native resolution.
+  // Tested against a real crumpled ALDI receipt: the raw photo's TOTAL
+  // line and several faint item lines were unreadable, and the cleaned
+  // image recovered the total and nearly every line. Pure canvas pixel
+  // math (no ctx.filter, which older Safari lacks). ANY failure —
+  // undecodable image, no canvas, anything — resolves with the
+  // original file, so reading never breaks because of this step.
+  function preprocessForOcr(file){
+    return new Promise(function(resolve){
+      if(!file || !/^image\//.test(file.type || "")){ resolve(file); return; }
+      var url;
+      try{ url = URL.createObjectURL(file); }catch(e){ resolve(file); return; }
+      var done = false;
+      function finish(v){ if(!done){ done = true; try{ URL.revokeObjectURL(url); }catch(e){} resolve(v); } }
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if(!w || !h){ finish(file); return; }
+          var longest = Math.max(w, h);
+          var scale = 1;
+          if(longest > 2600) scale = 2600 / longest;
+          else if(longest < 1400) scale = Math.min(2, 2600 / longest);
+          var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+          var canvas = document.createElement("canvas");
+          canvas.width = cw; canvas.height = ch;
+          var ctx = canvas.getContext("2d");
+          if(!ctx){ finish(file); return; }
+          ctx.drawImage(img, 0, 0, cw, ch);
+          var imageData = ctx.getImageData(0, 0, cw, ch);
+          var d = imageData.data;
+          var count = d.length / 4;
+          var lum = new Uint8Array(count);
+          var hist = new Uint32Array(256);
+          for(var i = 0, j = 0; i < d.length; i += 4, j++){
+            var l = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8;
+            lum[j] = l; hist[l]++;
+          }
+          // 1st / 99th percentile stretch points
+          var lo = 0, hi = 255, acc = 0, k;
+          var loTarget = count * 0.01, hiTarget = count * 0.99;
+          for(k = 0; k < 256; k++){ acc += hist[k]; if(acc >= loTarget){ lo = k; break; } }
+          acc = 0;
+          for(k = 0; k < 256; k++){ acc += hist[k]; if(acc >= hiTarget){ hi = k; break; } }
+          if(hi <= lo){ lo = 0; hi = 255; }
+          var range = hi - lo;
+          for(var n = 0; n < count; n++){
+            var v = (lum[n] - lo) * 255 / range;
+            v = (v - 128) * 1.25 + 128;
+            v = v < 0 ? 0 : (v > 255 ? 255 : v);
+            var o = n * 4;
+            d[o] = v; d[o + 1] = v; d[o + 2] = v;
+          }
+          ctx.putImageData(imageData, 0, 0);
+          if(canvas.toBlob){
+            canvas.toBlob(function(b){ finish(b || file); }, "image/png");
+          } else {
+            finish(file);
+          }
+        }catch(e){ finish(file); }
+      };
+      img.onerror = function(){ finish(file); };
+      img.src = url;
+    });
+  }
+
   function runOcr(file){
     clearFilled();
     if(typeof Tesseract === "undefined"){
@@ -1314,15 +1485,21 @@
     setOcr("reading","Reading your receipt…","Looking for the store name, the total, and the date. First read on a new phone can take a little longer while the reader warms up.", 0.02);
     $("previewText").innerHTML = "<strong>Photo attached — reading it now.</strong><br>Hang tight, we're filling in what we can read…";
 
-    Tesseract.recognize(file, "eng", {
-      logger: function(m){
-        if(m.status === "recognizing text" && typeof m.progress === "number"){
-          setOcr("reading","Reading your receipt…", null, Math.max(0.05, m.progress));
-        } else if(m.status){
-          var label = m.status.indexOf("load") === 0 ? "Loading the reader…" : "Reading your receipt…";
-          setOcr("reading", label, null, 0.05);
+    // Read a contrast-cleaned copy of the photo (falls back to the
+    // original file if cleaning isn't possible). Tesseract's own
+    // default page-segmentation mode is kept on purpose: forcing
+    // PSM 3 or 4 tested far worse on real receipts.
+    preprocessForOcr(file).then(function(ocrFile){
+      return Tesseract.recognize(ocrFile, "eng", {
+        logger: function(m){
+          if(m.status === "recognizing text" && typeof m.progress === "number"){
+            setOcr("reading","Reading your receipt…", null, Math.max(0.05, m.progress));
+          } else if(m.status){
+            var label = m.status.indexOf("load") === 0 ? "Loading the reader…" : "Reading your receipt…";
+            setOcr("reading", label, null, 0.05);
+          }
         }
-      }
+      });
     }).then(function(res){
       ocrBusy = false;
       $("saveBtn").textContent = "Save receipt";
@@ -1337,14 +1514,14 @@
       var itemsNote = currentItems.length ? " We also listed the items it printed below the reader — if only some of them belong in this bucket, tap just those and the amount follows, including their proportional share of the tax." : "";
       if(filled.length === 3){
         setOcr("done","Got it — filled in for you ✓", filled.join(" &nbsp;·&nbsp; ") + "<br>Give the amount a quick check against the <strong>TOTAL</strong> line on the paper before you save — then just pick your bucket." + itemsNote, 1);
-        $("previewText").innerHTML = "<strong>Photo attached — all filled in.</strong><br>Check the gold-highlighted boxes below, pick a bucket, and save.";
+        $("previewText").innerHTML = "<strong>Photo attached — all filled in.</strong><br>Check the highlighted boxes below, pick a bucket, and save.";
       } else if(filled.length > 0){
         var missing = [];
         if(!data.vendor) missing.push("store");
         if(data.amount == null) missing.push("amount");
         if(!data.date) missing.push("date");
         setOcr("partial","Partly read — a little help needed", filled.join(" &nbsp;·&nbsp; ") + "<br>Couldn't quite read the " + missing.join(" and ") + " — add " + (missing.length>1?"those":"that one") + " by hand below." + itemsNote, 1);
-        $("previewText").innerHTML = "<strong>Photo attached — partly filled in.</strong><br>Gold boxes are what we read. The rest needs a quick type-in.";
+        $("previewText").innerHTML = "<strong>Photo attached — partly filled in.</strong><br>Highlighted boxes are what we read. The rest needs a quick type-in.";
       } else {
         setOcr("error","Couldn't read this one clearly","No store, total, or date jumped out. A flatter photo in brighter light — filling the frame, no shadow across it — usually fixes it. Or just type it in below; the photo is still saved with the receipt.", null);
         $("previewText").innerHTML = "<strong>Photo attached.</strong><br>We couldn't read it clearly, so fill in the boxes below — or retake it flatter and brighter.";
@@ -1380,6 +1557,7 @@
     if(photoURL) URL.revokeObjectURL(photoURL);
     photoURL = null;
     photoFile = null;
+    if($("keepPhone")) $("keepPhone").checked = false;
     $("preview").classList.remove("show");
     $("previewImg").removeAttribute("src");
     hideOcr();
@@ -1402,6 +1580,18 @@
     var client = $("fClient").value.trim();
     var note = $("fNote").value.trim();
 
+    // Bucket first: saving into the wrong bucket (a business cost filed
+    // as Client, say) is the expensive mistake, so nothing saves until
+    // the user has deliberately tapped one.
+    if(!currentBucket){
+      showMsg("Pick where this receipt belongs first.");
+      var bb = $("bucketBlock");
+      if(bb){
+        bb.classList.add("attention");
+        bb.scrollIntoView({ behavior:"smooth", block:"center" });
+      }
+      return;
+    }
     if(isNaN(amount) || amount <= 0){ showMsg("Add the amount from the receipt — that's the one number your CPA needs most."); $("fAmount").focus(); return; }
     if(!vendor){ showMsg("Add the store name — even a short one like “Target” is enough."); $("fVendor").focus(); return; }
     if(currentBucket === "client" && !client){ showMsg("Whose job was this for? Add the client name so you know who to bill back."); $("fClient").focus(); return; }
@@ -1409,6 +1599,7 @@
     var picked = selectionBreakdown();
     var entryId = idCounter;
     var fileToStore = photoFile;
+    var keepPhoneCopy = !!photoFile && !!($("keepPhone") && $("keepPhone").checked);
     receipts.unshift({
       id: idCounter++,
       bucket: currentBucket,
@@ -1422,6 +1613,7 @@
       itemsSubtotal: picked.count ? picked.subtotal : null,
       taxShare: picked.count ? picked.taxShare : null,
       hasPhoto: !!photoFile,
+      keepOnPhone: keepPhoneCopy,
       driveFileId: null,
       drivePending: !!photoFile,
       photo: photoURL
@@ -1432,19 +1624,25 @@
         if(!b) return;
         photoPut(entryId, b);
         // Same compressed JPEG also goes to the user's Drive, if they
-        // connected it. Fails soft — the on-phone copy above is the
-        // record either way; a later Sync now can retry the upload.
+        // connected it — Drive is the photos' home. Fails soft — the
+        // on-phone copy above stays the record until an upload
+        // succeeds; a successful upload then removes the on-phone
+        // copy unless this receipt opted into keeping one (see
+        // afterDriveUpload), and a later Sync now retries a failed
+        // one. If Drive was never connected, the copy simply waits
+        // on the phone as pending.
         if(driveConnected()){
           var saved = null;
           for(var i = 0; i < receipts.length; i++){
             if(receipts[i].id === entryId){ saved = receipts[i]; break; }
           }
-          if(saved) driveUploadPhoto(saved, b);
+          if(saved) driveUploadPhoto(saved, b).then(function(ok){ if(ok) afterDriveUpload(saved); });
         }
       });
     }
     photoURL = null;
     photoFile = null;
+    if($("keepPhone")) $("keepPhone").checked = false;
     $("preview").classList.remove("show");
     $("previewImg").removeAttribute("src");
     hideOcr();
@@ -1502,10 +1700,12 @@
       var left;
       if(r.photo){
         left = '<img class="thumb" alt="Receipt photo for ' + escapeHtml(r.vendor) + '">';
+      } else if(r.driveFileId){
+        left = '<div class="no-thumb drive-thumb" title="Photo backed up in Google Drive" aria-hidden="true">☁</div>';
       } else {
         left = '<div class="no-thumb" aria-hidden="true">' + escapeHtml(r.vendor.charAt(0).toUpperCase() || "R") + '</div>';
       }
-      var meta = fmtDate(r.date) + " · " + escapeHtml(r.category) + (r.bucket==="client" && r.client ? " · for " + escapeHtml(r.client) : "");
+      var meta = fmtDate(r.date) + " · " + escapeHtml(r.category) + (r.bucket==="client" && r.client ? " · for " + escapeHtml(r.client) : "") + (r.driveFileId && !r.photo ? " · photo in Drive" : "") + (r.keepOnPhone && r.hasPhoto ? " · copy on this phone" : "");
       el.innerHTML = left +
         '<div><h3>' + escapeHtml(r.vendor) + ' <span class="chip ' + r.bucket + '">' + LABELS[r.bucket] + '</span></h3>' +
         '<p class="meta">' + meta + '</p>' +
