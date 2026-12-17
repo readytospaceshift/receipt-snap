@@ -686,8 +686,32 @@
   var DRIVE_CLIENT_ID = "764286942829-1qcrp1estnvf4l0r56qa743dj2647jkr.apps.googleusercontent.com";
   var DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file";
   var DRIVE_FOLDER_KEY = "receiptSnapDriveFolder1";
+  var DRIVE_TOKEN_KEY = "receiptSnapDriveToken1";
+  var DRIVE_LINKED_KEY = "receiptSnapDriveLinked1";
   var driveToken = null;
   var driveTokenExpiry = 0;
+  // Google sign-in tokens live about an hour and cannot be refreshed from a
+  // web page, so keep the current one in sessionStorage: a reload then stays
+  // connected instead of forgetting the sign-in. A separate localStorage flag
+  // remembers the user connected once, so an expired token can be renewed
+  // silently on the next visit.
+  try{
+    var savedTok = JSON.parse(sessionStorage.getItem(DRIVE_TOKEN_KEY) || "null");
+    if(savedTok && savedTok.token && savedTok.expiry > Date.now()){
+      driveToken = savedTok.token;
+      driveTokenExpiry = savedTok.expiry;
+    }
+  }catch(e){}
+  function drivePersistToken(){
+    try{
+      if(driveToken){
+        sessionStorage.setItem(DRIVE_TOKEN_KEY, JSON.stringify({ token: driveToken, expiry: driveTokenExpiry }));
+        localStorage.setItem(DRIVE_LINKED_KEY, "1");
+      } else {
+        sessionStorage.removeItem(DRIVE_TOKEN_KEY);
+      }
+    }catch(e){}
+  }
   var driveTokenClient = null;
   var driveFolderId = null;
   var driveAuthWaiters = [];
@@ -725,6 +749,7 @@
               if(resp && resp.access_token){
                 driveToken = resp.access_token;
                 driveTokenExpiry = Date.now() + Math.max(60, (resp.expires_in || 3600) - 60) * 1000;
+                drivePersistToken();
                 driveFlushWaiters(driveToken);
               } else {
                 driveFlushWaiters(null);
@@ -906,7 +931,8 @@
     driveToken = null;
     driveTokenExpiry = 0;
     driveFolderId = null;
-    try{ localStorage.removeItem(DRIVE_FOLDER_KEY); }catch(e){}
+    drivePersistToken();
+    try{ localStorage.removeItem(DRIVE_FOLDER_KEY); localStorage.removeItem(DRIVE_LINKED_KEY); }catch(e){}
     if(tok && driveGisLoaded() && typeof window.google.accounts.oauth2.revoke === "function"){
       try{ window.google.accounts.oauth2.revoke(tok, function(){}); }catch(e){}
     }
@@ -1796,6 +1822,27 @@
   }
 
   loadEntries();
+  // If this browser connected Drive before but the saved token is gone or
+  // expired, quietly ask Google for a fresh one (no popup when the earlier
+  // consent still stands) so the app simply opens connected.
+  (function driveAutoReconnect(){
+    var linked = false;
+    try{ linked = localStorage.getItem(DRIVE_LINKED_KEY) === "1"; }catch(e){}
+    if(!linked || driveConnected()) return;
+    var tries = 0;
+    var timer = setInterval(function(){
+      tries++;
+      if(driveConnected()){ clearInterval(timer); return; }
+      if(driveGisLoaded()){
+        clearInterval(timer);
+        driveRequestToken(false).then(function(tok){
+          if(tok){
+            driveEnsureFolder().then(function(){ renderDrive(); driveSyncPending(); });
+          }
+        });
+      } else if(tries > 16){ clearInterval(timer); }
+    }, 400);
+  })();
   render();
   hydratePhotos();
   renderDrive();
