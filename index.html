@@ -132,6 +132,12 @@
   .btn-brown{background:var(--brown); color:#FFF6E6; width:100%; font-size:1.02rem}
   @media (prefers-color-scheme: dark){ .btn-brown{background:var(--gold); color:#241A08} }
   .btn-small{padding:10px 14px; font-size:.92rem; border-radius:12px}
+  .drive-box{margin:14px 20px 0; border:1.5px dashed var(--line); border-radius:14px; background:var(--card2); padding:13px 14px}
+  .drive-btn{width:100%}
+  #driveConnectBtn[hidden], #driveStatus[hidden], #driveSyncBtn[hidden]{display:none}
+  .drive-status{margin:0; font-size:.92rem; font-weight:700; display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px}
+  .drive-link{background:none; border:0; color:var(--gold-dark); font:inherit; font-size:.86rem; font-weight:700; cursor:pointer; padding:6px 2px; text-decoration:underline}
+  .drive-note{margin:8px 0 0; font-size:.85rem; color:var(--muted); line-height:1.45}
   .preview{display:none; padding:14px 20px 0; align-items:flex-start; gap:14px}
   .preview.show{display:flex}
   .preview img{width:76px;height:76px;object-fit:cover;border-radius:12px;border:1px solid var(--line); flex:0 0 auto}
@@ -276,6 +282,12 @@
     </div>
     <input type="file" id="fileInput" accept="image/*" capture="environment" hidden>
     <input type="file" id="fileInput2" accept="image/*" hidden>
+
+    <div class="drive-box" id="driveBox">
+      <button type="button" class="btn btn-ghost drive-btn" id="driveConnectBtn">Save photos to Google Drive</button>
+      <p class="drive-status" id="driveStatus" hidden><span>Drive connected ✓ — photos will save to your “Receipt Snap” folder.</span><button type="button" class="drive-link" id="driveSyncBtn" hidden>Sync now</button><button type="button" class="drive-link" id="driveDisconnectBtn">Disconnect</button></p>
+      <p class="drive-note">The photo is the proof, so the paper can be recycled — Drive keeps a copy in your own Google Drive, on top of the one saved on this phone.</p>
+    </div>
 
     <div class="preview" id="preview">
       <img id="previewImg" alt="Photo of the receipt you just added">
@@ -456,6 +468,7 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 (function(){
   var CATEGORIES = {
@@ -618,6 +631,226 @@
 
   var $ = function(id){ return document.getElementById(id); };
   var form = $("receiptForm"), msg = $("formMsg");
+
+  // ---- Google Drive photo backup (optional, per user) ----
+  // Anyone using this app can connect their OWN Google Drive; receipt
+  // photos then also save into a folder named "Receipt Snap" in that
+  // Drive, so the photo is permanent proof and the paper can go.
+  // Sign-in uses Google Identity Services with the drive.file scope
+  // ONLY: the app can see and manage solely the files it creates —
+  // never anything else in the user's Drive. Access tokens are
+  // short-lived and kept in memory only (the GIS web flow has no
+  // refresh tokens, and none are stored). Everything here fails soft:
+  // offline, Drive unreachable, a declined sign-in, or an upload error
+  // never blocks saving the entry and its photo on this phone.
+  var DRIVE_CLIENT_ID = "764286942829-1qcrp1estnvf4l0r56qa743dj2647jkr.apps.googleusercontent.com";
+  var DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file";
+  var DRIVE_FOLDER_KEY = "receiptSnapDriveFolder1";
+  var driveToken = null;
+  var driveTokenExpiry = 0;
+  var driveTokenClient = null;
+  var driveFolderId = null;
+  var driveAuthWaiters = [];
+  var driveAuthInFlight = false;
+
+  function driveGisLoaded(){
+    return typeof window !== "undefined" && !!window.google &&
+      !!window.google.accounts && !!window.google.accounts.oauth2 &&
+      typeof window.google.accounts.oauth2.initTokenClient === "function";
+  }
+  function driveConnected(){
+    return !!driveToken && Date.now() < driveTokenExpiry;
+  }
+  function driveFlushWaiters(value){
+    var waiters = driveAuthWaiters;
+    driveAuthWaiters = [];
+    driveAuthInFlight = false;
+    waiters.forEach(function(w){ w(value); });
+  }
+  // Resolve with a valid access token, or null. interactive=true is the
+  // user tapping Connect (consent UI allowed); false is a silent retry.
+  function driveRequestToken(interactive){
+    return new Promise(function(resolve){
+      if(driveConnected()){ resolve(driveToken); return; }
+      if(!driveGisLoaded()){ resolve(null); return; }
+      driveAuthWaiters.push(resolve);
+      if(driveAuthInFlight) return;
+      driveAuthInFlight = true;
+      try{
+        if(!driveTokenClient){
+          driveTokenClient = window.google.accounts.oauth2.initTokenClient({
+            client_id: DRIVE_CLIENT_ID,
+            scope: DRIVE_SCOPE,
+            callback: function(resp){
+              if(resp && resp.access_token){
+                driveToken = resp.access_token;
+                driveTokenExpiry = Date.now() + Math.max(60, (resp.expires_in || 3600) - 60) * 1000;
+                driveFlushWaiters(driveToken);
+              } else {
+                driveFlushWaiters(null);
+              }
+            },
+            error_callback: function(){ driveFlushWaiters(null); }
+          });
+        }
+        driveTokenClient.requestAccessToken({ prompt: interactive ? "consent" : "" });
+      }catch(e){ driveFlushWaiters(null); }
+    });
+  }
+  // fetch() against the Drive API with the current token. On a 401 the
+  // token is dropped and ONE silent re-auth + retry is attempted.
+  function driveFetch(url, options){
+    function attempt(){
+      var opts = {}, k;
+      for(k in options) opts[k] = options[k];
+      opts.headers = {};
+      if(options.headers) for(k in options.headers) opts.headers[k] = options.headers[k];
+      opts.headers["Authorization"] = "Bearer " + driveToken;
+      return fetch(url, opts).then(function(res){
+        if(res.status !== 401) return res;
+        driveToken = null;
+        driveTokenExpiry = 0;
+        return driveRequestToken(false).then(function(tok){
+          if(!tok) return res;
+          opts.headers["Authorization"] = "Bearer " + tok;
+          return fetch(url, opts);
+        });
+      });
+    }
+    if(driveConnected()) return attempt();
+    return driveRequestToken(false).then(function(tok){ return tok ? attempt() : null; });
+  }
+  // Find the app's "Receipt Snap" folder (drive.file means the search
+  // only sees folders this app created), or create it. The id is cached
+  // in memory and localStorage.
+  function driveEnsureFolder(){
+    if(driveFolderId) return Promise.resolve(driveFolderId);
+    try{ driveFolderId = localStorage.getItem(DRIVE_FOLDER_KEY) || null; }catch(e){}
+    if(driveFolderId) return Promise.resolve(driveFolderId);
+    var q = encodeURIComponent("name='Receipt Snap' and mimeType='application/vnd.google-apps.folder' and trashed=false");
+    return driveFetch("https://www.googleapis.com/drive/v3/files?q=" + q + "&fields=files(id,name)&spaces=drive", { method: "GET" })
+      .then(function(res){ return res && res.ok ? res.json() : null; })
+      .then(function(data){
+        if(data && data.files && data.files.length){
+          driveFolderId = data.files[0].id;
+          return null;
+        }
+        return driveFetch("https://www.googleapis.com/drive/v3/files?fields=id", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: "Receipt Snap", mimeType: "application/vnd.google-apps.folder" })
+        }).then(function(res){ return res && res.ok ? res.json() : null; })
+          .then(function(created){ if(created && created.id) driveFolderId = created.id; });
+      })
+      .then(function(){
+        if(driveFolderId){ try{ localStorage.setItem(DRIVE_FOLDER_KEY, driveFolderId); }catch(e){} }
+        return driveFolderId;
+      })
+      .catch(function(){ return null; });
+  }
+  function driveFileName(entry){
+    function clean(s){ return String(s == null ? "" : s).replace(/[\s\\\/:*?"<>|]+/g, "-").replace(/^-+|-+$/g, ""); }
+    var store = clean(entry.vendor) || "receipt";
+    var amt = parseFloat(entry.amount);
+    if(isNaN(amt)) amt = 0;
+    return (entry.date || todayStr()) + "_" + store + "_" + amt.toFixed(2) + ".jpg";
+  }
+  // Multipart upload of the compressed JPEG into the Receipt Snap
+  // folder. Resolves true/false; on success the Drive file id is stored
+  // on the entry. Never throws.
+  function driveUploadPhoto(entry, blob){
+    if(!entry || !blob) return Promise.resolve(false);
+    return driveEnsureFolder().then(function(folderId){
+      if(!folderId) return false;
+      var boundary = "receiptsnap-" + Date.now() + "-" + entry.id;
+      var metadata = { name: driveFileName(entry), parents: [folderId] };
+      var body = new Blob([
+        "--" + boundary + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n",
+        JSON.stringify(metadata),
+        "\r\n--" + boundary + "\r\nContent-Type: image/jpeg\r\n\r\n",
+        blob,
+        "\r\n--" + boundary + "--\r\n"
+      ], { type: "multipart/related; boundary=" + boundary });
+      return driveFetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id", {
+        method: "POST",
+        headers: { "Content-Type": "multipart/related; boundary=" + boundary },
+        body: body
+      }).then(function(res){ return res && res.ok ? res.json() : null; })
+        .then(function(data){
+          if(data && data.id){
+            entry.driveFileId = data.id;
+            entry.drivePending = false;
+            saveEntries();
+            renderDrive();
+            return true;
+          }
+          return false;
+        });
+    }).catch(function(){ return false; });
+  }
+  function driveSyncEntry(entry){
+    if(!entry || !entry.hasPhoto || entry.driveFileId) return Promise.resolve(false);
+    return photoGet(entry.id).then(function(blob){
+      if(!blob) return false;
+      return driveUploadPhoto(entry, blob);
+    });
+  }
+  // Retry every entry whose photo never made it to Drive.
+  function driveSyncPending(){
+    if(!driveConnected()) return;
+    var pending = receipts.filter(function(r){ return r.hasPhoto && !r.driveFileId; });
+    var chain = Promise.resolve();
+    pending.forEach(function(r){
+      chain = chain.then(function(){ return driveSyncEntry(r); });
+    });
+    chain.then(function(){ renderDrive(); });
+  }
+  function drivePendingCount(){
+    return receipts.filter(function(r){ return r.hasPhoto && !r.driveFileId; }).length;
+  }
+  function renderDrive(){
+    var btn = $("driveConnectBtn"), status = $("driveStatus"), syncBtn = $("driveSyncBtn");
+    if(!btn || !status) return;
+    var connected = driveConnected();
+    btn.hidden = connected;
+    status.hidden = !connected;
+    if(syncBtn){
+      var n = drivePendingCount();
+      syncBtn.hidden = !(connected && n > 0);
+      syncBtn.textContent = n > 0 ? "Sync now (" + n + " waiting)" : "Sync now";
+    }
+  }
+  $("driveConnectBtn").addEventListener("click", function(){
+    if(!driveGisLoaded()){
+      showToast("Google Drive isn't reachable right now — your photos still save on this phone. Check your connection and try again.");
+      return;
+    }
+    driveRequestToken(true).then(function(tok){
+      renderDrive();
+      if(!tok){
+        showToast("Drive didn't connect — nothing changed, and your photos still save on this phone.");
+        return;
+      }
+      driveEnsureFolder().then(function(){
+        renderDrive();
+        driveSyncPending();
+      });
+      showToast("Drive connected — receipt photos will save to your “Receipt Snap” folder in Google Drive.");
+    });
+  });
+  $("driveSyncBtn").addEventListener("click", function(){ driveSyncPending(); });
+  $("driveDisconnectBtn").addEventListener("click", function(){
+    var tok = driveToken;
+    driveToken = null;
+    driveTokenExpiry = 0;
+    driveFolderId = null;
+    try{ localStorage.removeItem(DRIVE_FOLDER_KEY); }catch(e){}
+    if(tok && driveGisLoaded() && typeof window.google.accounts.oauth2.revoke === "function"){
+      try{ window.google.accounts.oauth2.revoke(tok, function(){}); }catch(e){}
+    }
+    renderDrive();
+    showToast("Drive disconnected. Photos already saved there stay there; new photos save on this phone only.");
+  });
 
   function todayStr(){
     var d = new Date();
@@ -1188,11 +1421,26 @@
       itemsSubtotal: picked.count ? picked.subtotal : null,
       taxShare: picked.count ? picked.taxShare : null,
       hasPhoto: !!photoFile,
+      driveFileId: null,
+      drivePending: !!photoFile,
       photo: photoURL
     });
     saveEntries();
     if(fileToStore){
-      compressPhoto(fileToStore).then(function(b){ if(b) photoPut(entryId, b); });
+      compressPhoto(fileToStore).then(function(b){
+        if(!b) return;
+        photoPut(entryId, b);
+        // Same compressed JPEG also goes to the user's Drive, if they
+        // connected it. Fails soft — the on-phone copy above is the
+        // record either way; a later Sync now can retry the upload.
+        if(driveConnected()){
+          var saved = null;
+          for(var i = 0; i < receipts.length; i++){
+            if(receipts[i].id === entryId){ saved = receipts[i]; break; }
+          }
+          if(saved) driveUploadPhoto(saved, b);
+        }
+      });
     }
     photoURL = null;
     photoFile = null;
@@ -1274,6 +1522,7 @@
       });
       list.appendChild(el);
     });
+    renderDrive();
   }
 
   function escapeHtml(s){
@@ -1347,6 +1596,7 @@
   loadEntries();
   render();
   hydratePhotos();
+  renderDrive();
 })();
 </script>
 </body>
