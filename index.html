@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#2c1810" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<title>Receipt Snap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF5EA;
+    --bg2:#F3EAD9;
+    --card:#FFFFFF;
+    --card2:#FFF9F0;
+    --ink:#2B1E14;
+    --muted:#6F5D4D;
+    --line:#E7DCC8;
+    --brown:#5C3D2E;
+    --brown2:#3E2A1F;
+    --gold:#B9975B;
+    --gold-dark:#8C6F3A;
+    --gold-soft:#F1E3C3;
+    --client:#9A5B1F;
+    --client-bg:#FDF0DC;
+    --biz:#556B2F;
+    --biz-bg:#EEF3DF;
+    --personal:#6B5B7A;
+    --personal-bg:#EFEAF3;
+    --danger:#A33B2E;
+    --shadow:0 10px 30px rgba(60,40,20,.10);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1C1610;
+      --bg2:#241C14;
+      --card:#2A2118;
+      --card2:#2F251A;
+      --ink:#F5EBDC;
+      --muted:#C9B8A3;
+      --line:#453729;
+      --brown:#D8B98A;
+      --brown2:#F5EBDC;
+      --gold:#C9A86A;
+      --gold-dark:#E3C88F;
+      --gold-soft:#3A2E1E;
+      --client:#E8B07A;
+      --client-bg:#3A2A18;
+      --biz:#B5C98A;
+      --biz-bg:#2A331E;
+      --personal:#C4B0D8;
+      --personal-bg:#2E2838;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Public Sans", system-ui, -apple-system, Segoe UI, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    line-height:1.5;
+  }
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:44px}
+  a{color:var(--gold-dark); font-weight:700}
+  .wrap{max-width:980px; margin:0 auto; padding:20px 18px 48px}
+  .hero{padding:10px 0 6px}
+  .hero h1{
+    font-family:"Libre Baskerville", Georgia, serif;
+    font-size:clamp(2rem,6vw,3.4rem);
+    line-height:1.05; letter-spacing:-.02em; margin:8px 0 12px; color:var(--brown2);
+    max-width:14ch;
+  }
+  .hero h1 em{font-style:italic; color:var(--gold-dark)}
+  .hero p.lede{font-size:1.08rem; color:var(--muted); max-width:58ch; margin:0}
+  .hero p.lede strong{color:var(--ink)}
+  .steps{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .step{display:inline-flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:8px 13px 8px 8px; font-size:.9rem; font-weight:600}
+  .step b{width:26px;height:26px;border-radius:50%;background:var(--brown);color:#FFF6E6;display:grid;place-items:center;font-size:.85rem;flex:0 0 auto}
+  @media (prefers-color-scheme: dark){ .step b{background:var(--gold); color:#241A0E} }
+  .answer{
+    margin-top:22px; background:var(--brown2); color:#FFF7E8; border-radius:var(--radius);
+    padding:22px; box-shadow:var(--shadow);
+  }
+  @media (prefers-color-scheme: dark){ .answer{background:#332619; border:1px solid var(--line)} }
+  .answer h2{font-family:"Libre Baskerville",serif; margin:0 0 6px; font-size:1.35rem; line-height:1.25}
+  .answer .short{font-size:1.02rem; margin:0 0 16px; opacity:.92}
+  .answer .short strong{color:#F1D492}
+  .compare{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media(max-width:640px){ .compare{grid-template-columns:1fr} }
+  .compare article{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:14px; padding:16px}
+  .compare h3{margin:0 0 6px; font-size:.95rem; letter-spacing:.02em}
+  .compare h3 span{display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:3px 8px; border-radius:999px; margin-bottom:8px; display:block; width:fit-content}
+  .tag-yes{background:#DCE8C2; color:#33431A}
+  .tag-no{background:#EAD9F0; color:#4A3558}
+  .compare p{margin:0; font-size:.93rem; opacity:.93}
+  .answer .note{margin:14px 0 0; font-size:.9rem; opacity:.85; border-top:1px solid rgba(255,255,255,.16); padding-top:12px}
+  .snap{
+    margin-top:18px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); overflow:hidden;
+  }
+  .snap-head{padding:20px 20px 0}
+  .snap-head h2{font-family:"Libre Baskerville",serif; margin:0; font-size:1.4rem}
+  .snap-head p{margin:6px 0 0; color:var(--muted); font-size:.95rem}
+  .snap-actions{display:grid; grid-template-columns:1.4fr .8fr; gap:10px; padding:16px 20px 0}
+  @media(max-width:560px){ .snap-actions{grid-template-columns:1fr} }
+  .btn{
+    border:0; border-radius:14px; padding:14px 16px; font:inherit; font-weight:800; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:10px; text-align:center;
+  }
+  .btn-camera{background:var(--gold); color:#241A08; font-size:1.05rem; box-shadow:0 6px 16px rgba(185,151,91,.35)}
+  .btn-camera:hover{filter:brightness(1.05)}
+  .btn-ghost{background:var(--card2); color:var(--ink); border:1.5px solid var(--line)}
+  .btn-brown{background:var(--brown); color:#FFF6E6; width:100%; font-size:1.02rem}
+  @media (prefers-color-scheme: dark){ .btn-brown{background:var(--gold); color:#241A08} }
+  .btn-small{padding:10px 14px; font-size:.92rem; border-radius:12px}
+  .preview{display:none; padding:14px 20px 0; align-items:flex-start; gap:14px}
+  .preview.show{display:flex}
+  .preview img{width:76px;height:76px;object-fit:cover;border-radius:12px;border:1px solid var(--line); flex:0 0 auto}
+  .preview p{margin:0; font-size:.92rem}
+  .preview button{background:none;border:0;color:var(--danger);font-weight:700;cursor:pointer;padding:8px 8px 8px 0; min-height:36px}
+  /* Auto-read / OCR */
+  .ocr-status{margin:14px 20px 0; border:1px solid var(--line); background:var(--card2); border-radius:14px; padding:13px 14px}
+  .ocr-status[hidden]{display:none}
+  .ocr-row{display:flex; align-items:center; gap:10px}
+  .ocr-dot{width:10px;height:10px;border-radius:50%;background:var(--gold);flex:0 0 auto}
+  .ocr-status[data-state="reading"] .ocr-dot{background:var(--gold); animation:pulse 1s ease-in-out infinite}
+  .ocr-status[data-state="done"] .ocr-dot{background:var(--biz)}
+  .ocr-status[data-state="partial"] .ocr-dot{background:var(--gold-dark)}
+  .ocr-status[data-state="error"] .ocr-dot{background:var(--danger)}
+  @keyframes pulse{0%,100%{opacity:1; transform:scale(1)}50%{opacity:.45; transform:scale(.8)}}
+  @media (prefers-reduced-motion: reduce){ .ocr-status[data-state="reading"] .ocr-dot{animation:none} }
+  .ocr-row p{margin:0; font-weight:700; font-size:.94rem; flex:1}
+  .ocr-row span.pct{font-size:.85rem; font-weight:800; color:var(--muted); font-variant-numeric:tabular-nums}
+  .ocr-track{height:6px; background:var(--line); border-radius:999px; overflow:hidden; margin-top:10px}
+  .ocr-fill{height:100%; width:0%; background:var(--gold); border-radius:999px; transition:width .25s ease}
+  .ocr-status[data-state="done"] .ocr-fill{background:var(--biz)}
+  .ocr-detail{margin:8px 0 0; font-size:.88rem; color:var(--muted); line-height:1.45}
+  .ocr-detail strong{color:var(--ink)}
+  input.autofilled, select.autofilled{border-color:var(--gold) !important; background:#FFF6D6 !important; box-shadow:0 0 0 3px var(--gold-soft)}
+  @media (prefers-color-scheme: dark){ input.autofilled{ background:#3D3118 !important } }
+  .auto-tag{display:none; font-size:.68rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; background:var(--gold); color:#241A08; padding:2px 7px; border-radius:999px; vertical-align:middle; margin-left:6px}
+  .auto-tag.show{display:inline-block}
+
+  /* Line-item picker */
+  .items{margin:0; border:1px solid var(--line); background:var(--card2); border-radius:14px; padding:14px}
+  .items[hidden]{display:none}
+  .items h3{margin:0 0 4px; font-size:1.02rem; font-family:"Libre Baskerville",serif}
+  .items p.intro{margin:0 0 10px; font-size:.88rem; color:var(--muted); line-height:1.45}
+  .items-list{display:grid; gap:6px}
+  .item-row{display:flex; align-items:center; gap:10px; width:100%; text-align:left; font:inherit; background:var(--card); border:1.5px solid var(--line); border-radius:10px; padding:9px 12px; cursor:pointer; min-height:44px; color:var(--ink)}
+  .item-row .item-check{width:20px;height:20px;border-radius:6px;border:2px solid var(--muted); flex:0 0 auto; display:grid; place-items:center; font-size:.78rem; font-weight:900; color:#241A08}
+  .item-row .item-check::after{content:"✓"; opacity:0}
+  .item-row[aria-pressed="true"]{border-color:var(--gold-dark); background:#FFF6D6}
+  .item-row[aria-pressed="true"] .item-check{background:var(--gold); border-color:var(--gold-dark)}
+  .item-row[aria-pressed="true"] .item-check::after{opacity:1}
+  @media (prefers-color-scheme: dark){ .item-row[aria-pressed="true"]{background:#3D3118} }
+  .item-row .item-name{flex:1; font-weight:600; font-size:.94rem; overflow-wrap:anywhere}
+  .item-row .item-price{font-weight:800; font-variant-numeric:tabular-nums}
+  .items-total{margin:10px 0 0; font-size:.88rem; color:var(--muted); line-height:1.45}
+  .items-total strong{color:var(--ink)}
+
+  form.receipt-form{padding:18px 20px 20px; display:grid; gap:14px}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media(max-width:560px){ .grid2{grid-template-columns:1fr} .grid2.keep{grid-template-columns:1fr 1fr} }
+  label.field{display:grid; gap:6px; font-size:.88rem; font-weight:700}
+  label.field span.hint{font-weight:500; color:var(--muted); font-size:.82rem}
+  input[type="text"],input[type="number"],input[type="date"],select,textarea{
+    width:100%; font:inherit; font-weight:500; color:var(--ink);
+    background:var(--card2); border:1.5px solid var(--line); border-radius:12px; padding:11px 12px;
+  }
+  textarea{min-height:64px; resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:3px solid var(--gold-soft); border-color:var(--gold)}
+  .buckets{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+  @media(max-width:560px){ .buckets{grid-template-columns:1fr} }
+  .bucket{
+    border:2px solid var(--line); background:var(--card2); border-radius:14px; padding:12px; cursor:pointer;
+    text-align:left; font:inherit; color:var(--ink); min-height:64px;
+  }
+  .bucket strong{display:block; font-size:.98rem}
+  .bucket small{display:block; color:var(--muted); font-weight:500; margin-top:2px; line-height:1.35}
+  .bucket[aria-pressed="true"]{border-color:var(--brown); background:var(--gold-soft)}
+  .bucket[data-bucket="client"][aria-pressed="true"]{border-color:var(--client); background:var(--client-bg)}
+  .bucket[data-bucket="business"][aria-pressed="true"]{border-color:var(--biz); background:var(--biz-bg)}
+  .bucket[data-bucket="personal"][aria-pressed="true"]{border-color:var(--personal); background:var(--personal-bg)}
+  .client-field{display:none}
+  .client-field.show{display:grid}
+  .form-msg{margin:0; font-size:.92rem; font-weight:700; color:var(--danger); display:none}
+  .form-msg.show{display:block}
+  .totals{margin-top:22px}
+  .totals h2, .list-head h2, .cheat h2, .export h2{font-family:"Libre Baskerville",serif; font-size:1.35rem; margin:0}
+  .totals-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px}
+  @media(max-width:640px){ .totals-grid{grid-template-columns:1fr} }
+  .total-card{border-radius:16px; padding:16px; border:1px solid var(--line)}
+  .total-card.client{background:var(--client-bg)} .total-card.business{background:var(--biz-bg)} .total-card.personal{background:var(--personal-bg)}
+  .total-card p.label{margin:0; font-size:.78rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase}
+  .total-card.client p.label{color:var(--client)} .total-card.business p.label{color:var(--biz)} .total-card.personal p.label{color:var(--personal)}
+  .total-card p.amount{font-family:"Libre Baskerville",serif; font-size:1.9rem; margin:4px 0 2px}
+  .total-card p.sub{margin:0; font-size:.88rem; color:var(--muted)}
+  .list-head{display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:12px; margin-top:28px}
+  .list-head p{margin:4px 0 0; color:var(--muted); font-size:.93rem}
+  .filters{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .filter{border:1.5px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:9px 16px; font:inherit; font-weight:700; font-size:.92rem; cursor:pointer; min-height:44px}
+  .filter[aria-pressed="true"]{background:var(--brown); color:#FFF6E6; border-color:var(--brown)}
+  @media (prefers-color-scheme: dark){ .filter[aria-pressed="true"]{background:var(--gold); color:#241A08; border-color:var(--gold)} }
+  .receipts{display:grid; gap:10px; margin-top:14px}
+  .receipt{
+    background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px;
+    display:grid; grid-template-columns:64px 1fr auto; gap:14px; align-items:center;
+  }
+  @media(max-width:480px){ .receipt{grid-template-columns:52px 1fr} .receipt .r-amount{grid-column:2} }
+  .receipt img.thumb{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+  @media(max-width:480px){ .receipt img.thumb{width:52px;height:52px} }
+  .receipt .no-thumb{width:64px;height:64px;border-radius:10px;background:var(--bg2); display:grid; place-items:center; font-family:"Libre Baskerville",serif; font-size:1.3rem; color:var(--muted)}
+  @media(max-width:480px){ .receipt .no-thumb{width:52px;height:52px} }
+  .receipt h3{margin:0; font-size:1rem}
+  .receipt p.meta{margin:3px 0 0; font-size:.87rem; color:var(--muted)}
+  .receipt p.note{margin:3px 0 0; font-size:.9rem}
+  .chip{display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:.05em; text-transform:uppercase; padding:2px 8px; border-radius:999px; vertical-align:middle}
+  .chip.client{background:var(--client-bg); color:var(--client)} .chip.business{background:var(--biz-bg); color:var(--biz)} .chip.personal{background:var(--personal-bg); color:var(--personal)}
+  .r-amount{text-align:right}
+  .r-amount strong{font-family:"Libre Baskerville",serif; font-size:1.15rem; display:block}
+  .r-amount button{background:none; border:0; color:var(--danger); font:inherit; font-size:.85rem; font-weight:700; cursor:pointer; padding:8px 4px; min-height:36px}
+  .empty{
+    border:1.5px dashed var(--line); border-radius:16px; padding:28px 20px; text-align:center; color:var(--muted);
+    background:var(--card2);
+  }
+  .empty strong{color:var(--ink); display:block; font-size:1.02rem; margin-bottom:4px}
+  .export{margin-top:26px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)}
+  .export p{color:var(--muted); margin:8px 0 0; font-size:.95rem}
+  .export-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+  .toast{display:none; margin-top:12px; background:var(--biz-bg); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-weight:600; font-size:.92rem}
+  .toast.show{display:block}
+  .cheat{margin-top:26px}
+  .cheat-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px}
+  @media(max-width:640px){ .cheat-grid{grid-template-columns:1fr} }
+  .cheat article{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px}
+  .cheat h3{margin:0 0 8px; font-size:1rem}
+  .cheat ul{margin:0; padding-left:20px; display:grid; gap:6px; font-size:.94rem}
+  .cheat li::marker{color:var(--gold-dark)}
+  footer{margin-top:30px; color:var(--muted); font-size:.88rem; text-align:center}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section class="hero">
+    <h1>Snap it. Sort it. <em>Stop dreading taxes.</em></h1>
+    <p class="lede">At the register, take <strong>one photo</strong> — Receipt Snap now <strong>reads the store, total, and date off the picture</strong> and fills them in for you. You just check it, pick <strong>one bucket</strong>, and save. That's the whole habit.</p>
+    <div class="steps" aria-label="How it works">
+      <span class="step"><b>1</b> Snap — we read the receipt</span>
+      <span class="step"><b>2</b> Check it — tap items if only some count</span>
+      <span class="step"><b>3</b> Export it for your CPA</span>
+    </div>
+  </section>
+
+  <section class="answer" aria-labelledby="answer-h">
+    <h2 id="answer-h">“Do I even need personal receipts? I take the standard deduction.”</h2>
+    <p class="short">Short answer: <strong>for taxes, mostly no — and that's fine.</strong> But your <em>business</em> receipts are a completely different story. They pay you even <em>with</em> the standard deduction.</p>
+    <div class="compare">
+      <article>
+        <h3><span class="tag-yes">Yes — always keep these</span>Business deductions</h3>
+        <p>These come off your Space Shift profit <strong>before</strong> taxes are figured — separate from, and on top of, your standard deduction. Every supply run, tool, subscription, and training lowers what you owe, including Louisville's 2.2%. This is the pile that saves you real money.</p>
+      </article>
+      <article>
+        <h3><span class="tag-no">Only if they beat the standard deduction</span>Personal deductions</h3>
+        <p>A “personal tax deduction” means an <em>itemized</em> expense — mortgage interest, big medical bills, charitable gifts, state &amp; local taxes. They only help if they add up to <strong>more</strong> than the standard deduction the IRS already gives you. For most people taking the standard deduction, they don't — so the Personal bucket here is for your own budgeting, returns, and warranties, not for your CPA.</p>
+      </article>
+    </div>
+    <p class="note">And client receipts? They're neither. If you bought bins for Aura's job and she pays you back at cost, that's a <strong>pass-through</strong> — not income, not a deduction. It just needs its own pile so it never gets mixed into either of the other two.</p>
+  </section>
+
+  <section class="snap" aria-labelledby="snap-h">
+    <div class="snap-head">
+      <h2 id="snap-h">Add a receipt</h2>
+      <p>Take a photo and we'll try to fill in the <strong>store, amount, and date</strong> automatically — and list the items on it, so if only some of them belong in this bucket you can tap just those. Flat, bright, straight-on photos read best. You can also add one from memory with no photo.</p>
+    </div>
+    <div class="snap-actions">
+      <button type="button" class="btn btn-camera" id="cameraBtn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h2.2l1.6-2.4A1 1 0 0 1 8.6 5h6.8a1 1 0 0 1 .8.6L17.8 8H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="14" r="3.6" stroke="currentColor" stroke-width="1.8"/></svg>
+        Take a photo — auto-fill
+      </button>
+      <button type="button" class="btn btn-ghost" id="uploadBtn">Choose from photos</button>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" capture="environment" hidden>
+    <input type="file" id="fileInput2" accept="image/*" hidden>
+
+    <div class="preview" id="preview">
+      <img id="previewImg" alt="Photo of the receipt you just added">
+      <div>
+        <p id="previewText"><strong>Photo attached.</strong><br>Reading it now — give it a few seconds…</p>
+        <button type="button" id="removePhoto">Remove photo</button>
+      </div>
+    </div>
+
+    <div class="ocr-status" id="ocrStatus" data-state="idle" hidden aria-live="polite">
+      <div class="ocr-row">
+        <span class="ocr-dot" aria-hidden="true"></span>
+        <p id="ocrText">Reading your receipt…</p>
+        <span class="pct" id="ocrPct"></span>
+      </div>
+      <div class="ocr-track" aria-hidden="true"><div class="ocr-fill" id="ocrFill"></div></div>
+      <p class="ocr-detail" id="ocrDetail">Looking for the store name, the total, and the date. Your photo stays on this device — the reading happens right here in the page.</p>
+    </div>
+
+    <form class="receipt-form" id="receiptForm" novalidate>
+      <div>
+        <label class="field" style="margin-bottom:8px">Which bucket? <span class="hint">This one tap does most of the sorting.</span></label>
+        <div class="buckets" role="group" aria-label="Receipt bucket">
+          <button type="button" class="bucket" data-bucket="client" aria-pressed="false"><strong>Client</strong><small>Client pays you back at cost</small></button>
+          <button type="button" class="bucket" data-bucket="business" aria-pressed="true"><strong>Business deduction</strong><small>Space Shift cost — lowers your taxes</small></button>
+          <button type="button" class="bucket" data-bucket="personal" aria-pressed="false"><strong>Personal</strong><small>Your money, your records</small></button>
+        </div>
+      </div>
+
+      <label class="field">Store / where you bought it <span class="auto-tag" id="tagVendor">Auto-filled</span>
+        <input type="text" id="fVendor" placeholder="e.g. Target, Lowe's, Amazon" autocomplete="off">
+      </label>
+
+      <div class="items" id="itemsPanel" hidden>
+        <h3>Only some of it counts?</h3>
+        <p class="intro">These are the items we could read off the receipt. Tap just the ones that belong in this bucket and the amount switches to those items — plus their share of the receipt's tax, split proportionally by price, so the tax goes in with the deduction too. Leave everything untapped and the full receipt total stands.</p>
+        <div class="items-list" id="itemsList" role="group" aria-label="Items found on this receipt"></div>
+        <p class="items-total" id="itemsTotal"></p>
+      </div>
+
+      <label class="field">Amount <span class="auto-tag" id="tagAmount">Auto-filled</span>
+        <input type="number" id="fAmount" inputmode="decimal" min="0" step="0.01" placeholder="0.00">
+      </label>
+
+      <div class="grid2 keep">
+        <label class="field">Date <span class="auto-tag" id="tagDate">Auto-filled</span>
+          <input type="date" id="fDate">
+        </label>
+        <label class="field">Category
+          <select id="fCategory"></select>
+        </label>
+      </div>
+
+      <label class="field client-field" id="clientField">Client name <span class="hint">So you know who to bill back on the invoice.</span>
+        <input type="text" id="fClient" list="clientList" placeholder="e.g. Aura Vaught" autocomplete="off">
+        <datalist id="clientList">
+          <option value="Aura Vaught"></option>
+          <option value="Marsha Monk"></option>
+          <option value="Bridget Bryant"></option>
+        </datalist>
+      </label>
+
+      <label class="field">Note <span class="hint">What was it for? Future-you (and your CPA) will thank you.</span>
+        <textarea id="fNote" placeholder="e.g. Bins and baskets for the Clarksville living room job"></textarea>
+      </label>
+
+      <p class="form-msg" id="formMsg" role="alert"></p>
+      <button type="submit" class="btn btn-brown" id="saveBtn">Save receipt</button>
+      <p style="margin:0; font-size:.85rem; color:var(--muted); text-align:center">Auto-fill is a best guess — crumpled or faded receipts can read wrong, so a 2-second check before you save is worth it.</p>
+    </form>
+  </section>
+
+  <section class="totals" aria-labelledby="totals-h">
+    <h2 id="totals-h">Your piles so far</h2>
+    <div class="totals-grid">
+      <div class="total-card client">
+        <p class="label">Client — bill back</p>
+        <p class="amount" id="totalClient">$0.00</p>
+        <p class="sub" id="countClient">0 receipts · clients owe you this back at cost</p>
+      </div>
+      <div class="total-card business">
+        <p class="label">Business deductions</p>
+        <p class="amount" id="totalBusiness">$0.00</p>
+        <p class="sub" id="countBusiness">0 receipts · this lowers your Space Shift profit</p>
+      </div>
+      <div class="total-card personal">
+        <p class="label">Personal</p>
+        <p class="amount" id="totalPersonal">$0.00</p>
+        <p class="sub" id="countPersonal">0 receipts · tracked for you, not for taxes</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <div class="list-head">
+      <div>
+        <h2 id="list-h">Receipts</h2>
+        <p id="listSub">Nothing snapped yet. Your first one takes about 10 seconds.</p>
+      </div>
+    </div>
+    <div class="filters" role="group" aria-label="Filter receipts">
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter" data-filter="client" aria-pressed="false">Client</button>
+      <button type="button" class="filter" data-filter="business" aria-pressed="false">Business</button>
+      <button type="button" class="filter" data-filter="personal" aria-pressed="false">Personal</button>
+    </div>
+    <div class="receipts" id="receiptList"></div>
+    <div class="empty" id="emptyState">
+      <strong>No receipts here yet</strong>
+      Next time you buy something — for a client, for Space Shift, or for home — snap it before the paper fades in your purse.
+    </div>
+  </section>
+
+  <section class="export" aria-labelledby="export-h">
+    <h2 id="export-h">Hand it to your CPA</h2>
+    <p>When you're ready — end of the month, end of the year, whenever — download the full list as a spreadsheet file. It has the date, store, amount, bucket, category, client, and note for every receipt — plus which items were counted when you claimed only part of a receipt, and how much of that receipt's tax was included in the amount — and the totals. That's the clean worksheet a CPA can work from instead of a pile of photos.</p>
+    <div class="export-actions">
+      <button type="button" class="btn btn-brown btn-small" id="exportBtn" style="width:auto">Download list for CPA (.csv)</button>
+      <button type="button" class="btn btn-ghost btn-small" id="copyBtn">Copy totals summary</button>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </section>
+
+  <section class="cheat" aria-labelledby="cheat-h">
+    <h2 id="cheat-h">Quick cheat sheet</h2>
+    <div class="cheat-grid">
+      <article>
+        <h3>Always snap it</h3>
+        <ul>
+          <li>Anything you buy for a client's home — bins, baskets, furniture, decor</li>
+          <li>Supplies and tools Space Shift uses again and again</li>
+          <li>Software, subscriptions, Canva, apps for the business</li>
+          <li>Training, books, and classes for your design work</li>
+          <li>Anything paid in cash — cash leaves no other trail</li>
+        </ul>
+      </article>
+      <article>
+        <h3>You can skip it</h3>
+        <ul>
+          <li>Everyday personal spending — groceries, Target runs for home. Snap it only if <em>you</em> want the record.</li>
+          <li>Personal stuff hoping for a tax break — with the standard deduction, it won't change your taxes.</li>
+          <li>Duplicates — if it's already on your one business card statement, the photo is backup, not a must.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <footer>One card for business, one photo per receipt, one bucket per purchase — that's the whole system.</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.5/dist/tesseract.min.js"></script>
+<script>
+(function(){
+  var CATEGORIES = {
+    client: ["Job supplies","Storage & bins","Furniture / decor for client","Cleaning supplies for job","Other for client"],
+    business: ["Supplies (general)","Tools & equipment","Software & subscriptions","Marketing","Education & training","Office & admin","Phone / internet","Other business"],
+    personal: ["Groceries","Household","Health","Kids","Home","Other personal"]
+  };
+  var LABELS = { client:"Client", business:"Business deduction", personal:"Personal" };
+
+  var receipts = [];
+  var currentBucket = "business";
+  var currentFilter = "all";
+  var photoURL = null;
+  var idCounter = 1;
+  var ocrBusy = false;
+
+  // ---- Persistence (GitHub Pages build): entries survive leaving the page.
+  // Photos are session-only blob URLs, so they are not stored; the entry
+  // itself (store, amount, bucket, items...) is what persists.
+  var STORAGE_KEY = "receiptSnapEntries1";
+  function saveEntries(){
+    try{
+      var plain = receipts.map(function(r){
+        var c = {};
+        for(var k in r){ if(k !== "photo") c[k] = r[k]; }
+        c.photo = null;
+        return c;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ receipts: plain, idCounter: idCounter }));
+    }catch(e){}
+  }
+  function loadEntries(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return;
+      var data = JSON.parse(raw);
+      if(!data || !Array.isArray(data.receipts)) return;
+      receipts = data.receipts.map(function(r){ r.photo = null; return r; });
+      if(typeof data.idCounter === "number" && data.idCounter > 0){
+        idCounter = data.idCounter;
+      } else {
+        idCounter = receipts.reduce(function(mx, r){ return Math.max(mx, r.id || 0); }, 0) + 1;
+      }
+    }catch(e){}
+  }
+
+  var $ = function(id){ return document.getElementById(id); };
+  var form = $("receiptForm"), msg = $("formMsg");
+
+  function todayStr(){
+    var d = new Date();
+    var m = String(d.getMonth()+1).padStart(2,"0");
+    var day = String(d.getDate()).padStart(2,"0");
+    return d.getFullYear()+"-"+m+"-"+day;
+  }
+  $("fDate").value = todayStr();
+
+  function money(n){ return "$" + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+  function fillCategories(){
+    var sel = $("fCategory");
+    sel.innerHTML = "";
+    CATEGORIES[currentBucket].forEach(function(c){
+      var o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o);
+    });
+    $("clientField").classList.toggle("show", currentBucket === "client");
+  }
+
+  var bucketBtns = document.querySelectorAll(".bucket");
+  bucketBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      currentBucket = btn.getAttribute("data-bucket");
+      bucketBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      fillCategories();
+    });
+  });
+  fillCategories();
+
+  // ---- Auto-fill: OCR + parsing ----
+  function setOcr(state, title, detail, pct){
+    var box = $("ocrStatus");
+    box.hidden = false;
+    box.setAttribute("data-state", state);
+    $("ocrText").textContent = title;
+    if(detail != null) $("ocrDetail").innerHTML = detail;
+    if(typeof pct === "number"){
+      $("ocrFill").style.width = Math.round(pct*100) + "%";
+      $("ocrPct").textContent = Math.round(pct*100) + "%";
+    } else if(state === "done" || state === "partial"){
+      $("ocrFill").style.width = "100%";
+      $("ocrPct").textContent = "";
+    } else if(state === "error"){
+      $("ocrFill").style.width = "100%";
+      $("ocrPct").textContent = "";
+    }
+  }
+  function hideOcr(){
+    $("ocrStatus").hidden = true;
+    $("ocrFill").style.width = "0%";
+    $("ocrPct").textContent = "";
+  }
+  function markFilled(inputId, tagId){
+    var el = $(inputId);
+    el.classList.add("autofilled");
+    $(tagId).classList.add("show");
+  }
+  function clearFilled(){
+    ["fVendor","fAmount","fDate"].forEach(function(id){ $(id).classList.remove("autofilled"); });
+    ["tagVendor","tagAmount","tagDate"].forEach(function(id){ $(id).classList.remove("show"); });
+    $("tagAmount").textContent = "Auto-filled";
+    clearItems();
+  }
+  ["fVendor","fAmount","fDate"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      $(id).classList.remove("autofilled");
+      var tagMap = {fVendor:"tagVendor", fAmount:"tagAmount", fDate:"tagDate"};
+      $(tagMap[id]).classList.remove("show");
+    });
+  });
+
+  var KNOWN_STORES = [
+    {re:/\btarget\b/i, name:"Target"},
+    {re:/wal\s?-?mart/i, name:"Walmart"},
+    {re:/lowe'?s/i, name:"Lowe's"},
+    {re:/home depot/i, name:"The Home Depot"},
+    {re:/\bamazon\b/i, name:"Amazon"},
+    {re:/kroger fuel/i, name:"Kroger Fuel"},
+    {re:/circ[1l]e\s*k\b/i, name:"Circle K"},
+    {re:/\bshell\b/i, name:"Shell"},
+    {re:/\bbp\b/i, name:"BP"},
+    {re:/speedway/i, name:"Speedway"},
+    {re:/marathon/i, name:"Marathon"},
+    {re:/casey'?s/i, name:"Casey's"},
+    {re:/quiktrip|\bqt\b/i, name:"QuikTrip"},
+    {re:/7[\s-]?eleven/i, name:"7-Eleven"},
+    {re:/\bkroger\b/i, name:"Kroger"},
+    {re:/\bcostco\b/i, name:"Costco"},
+    {re:/dollar tree/i, name:"Dollar Tree"},
+    {re:/dollar general/i, name:"Dollar General"},
+    {re:/\bcvs\b/i, name:"CVS"},
+    {re:/walgreens/i, name:"Walgreens"},
+    {re:/\bikea\b/i, name:"IKEA"},
+    {re:/tj\s?maxx/i, name:"TJ Maxx"},
+    {re:/marshalls/i, name:"Marshalls"},
+    {re:/hobby lobby/i, name:"Hobby Lobby"},
+    {re:/michaels/i, name:"Michaels"},
+    {re:/menards/i, name:"Menards"},
+    {re:/ace hardware/i, name:"Ace Hardware"},
+    {re:/sherwin/i, name:"Sherwin-Williams"},
+    {re:/\bcanva\b/i, name:"Canva"},
+    {re:/goodwill/i, name:"Goodwill"},
+    {re:/\bmeijer\b/i, name:"Meijer"},
+    {re:/\baldi\b/i, name:"Aldi"},
+    {re:/trader joe/i, name:"Trader Joe's"},
+    {re:/whole foods/i, name:"Whole Foods"},
+    {re:/best buy/i, name:"Best Buy"},
+    {re:/staples/i, name:"Staples"},
+    {re:/office depot/i, name:"Office Depot"}
+  ];
+
+  function cleanVendorLine(line){
+    var s = line.replace(/[^A-Za-z0-9 &'.\-]/g," ").replace(/\s+/g," ").trim();
+    if(!s) return "";
+    // Title-case ALL CAPS lines for readability
+    if(s === s.toUpperCase() && s.length > 3){
+      s = s.toLowerCase().replace(/\b\w/g, function(c){ return c.toUpperCase(); });
+    }
+    return s;
+  }
+
+  function amountsIn(str){
+    var out = [];
+    // Repair common OCR spacing glitches inside amounts: "45 . 67", "45. 67"
+    var s = String(str)
+      .replace(/(\d)\s+\.\s*(\d{2})\b/g, "$1.$2")
+      .replace(/(\d)\s*\.\s+(\d{2})\b/g, "$1.$2");
+    var re = /\$?\s*(\d{1,3}(?:,\d{3})*\.\d{2}|\d+\.\d{2})/g;
+    var m;
+    while((m = re.exec(s)) !== null){
+      // A digit right after means 3+ decimals (2.895/gal) — not a price paid
+      if(/\d/.test(s.charAt(m.index + m[0].length))) continue;
+      var v = parseFloat(m[1].replace(/,/g,""));
+      if(isNaN(v) || v <= 0 || v >= 20000) continue;
+      var before = s.slice(Math.max(0, m.index - 2), m.index);
+      var after = s.slice(m.index + m[0].length, m.index + m[0].length + 2);
+      var neg = /[-(\u2013]/.test(before) || /^\s*-/.test(after);
+      out.push({ value: v, negative: neg });
+    }
+    return out;
+  }
+  function positiveAmounts(line){
+    return amountsIn(line).filter(function(a){ return !a.negative; });
+  }
+
+  function parseDate(text){
+    var months = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+    var m;
+    // 12/15/2026 or 12-15-26
+    m = text.match(/\b(0?[1-9]|1[0-2])[\/\-](0?[1-9]|[12]\d|3[01])[\/\-](20\d{2}|\d{2})\b/);
+    if(m){
+      var y = m[3].length === 2 ? 2000 + parseInt(m[3],10) : parseInt(m[3],10);
+      return y + "-" + String(parseInt(m[1],10)).padStart(2,"0") + "-" + String(parseInt(m[2],10)).padStart(2,"0");
+    }
+    // 2026-12-15
+    m = text.match(/\b(20\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b/);
+    if(m) return m[1] + "-" + m[2] + "-" + m[3];
+    // Dec 15, 2026 / December 15 2026
+    m = text.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2}),?\s+(20\d{2})\b/i);
+    if(m){
+      var mo = months[m[1].toLowerCase().slice(0,3)];
+      if(mo) return m[3] + "-" + String(mo).padStart(2,"0") + "-" + String(parseInt(m[2],10)).padStart(2,"0");
+    }
+    // 15 Dec 2026
+    m = text.match(/\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(20\d{2})\b/i);
+    if(m){
+      var mo2 = months[m[2].toLowerCase().slice(0,3)];
+      if(mo2) return m[3] + "-" + String(mo2).padStart(2,"0") + "-" + String(parseInt(m[1],10)).padStart(2,"0");
+    }
+    return null;
+  }
+
+  // Lines whose money number is NOT the amount paid: subtotal, tax, tip,
+  // cash handed over, change, card payments, savings, item counts…
+  var NOT_TOTAL_LINE = /(sub\s?-?\s*total|sales\s*tax|\btax\b|\btip\b|gratuity|\bcash\b|change|tender|visa|master\s?card|amex|discover|\bdebit\b|\bcredit\b|payment|auth\b|approval|items?\s*(sold|count)|you\s*saved|savings|\bdiscount\b|coupon)/i;
+
+  function findTotal(lines){
+    // "Total" the way OCR often mangles it: T0tal, Tota1, TOTAI…
+    var patterns = [
+      /grand\s*t[o0]ta[l1i]/i,
+      /amount\s*(due|payable)/i,
+      /balance\s*due/i,
+      /t[o0]ta[l1i]\s*(due|amount)?\s*[:#\$]/i,
+      /\bt[o0]ta[l1i]\b/i
+    ];
+    for(var p=0;p<patterns.length;p++){
+      for(var k=0;k<lines.length;k++){
+        if(NOT_TOTAL_LINE.test(lines[k])) continue;
+        if(!patterns[p].test(lines[k])) continue;
+        var inLine = positiveAmounts(lines[k]);
+        if(inLine.length) return inLine[inLine.length-1].value;
+        // Label printed alone, amount on the next line — only trust a short line,
+        // so "Total Items Sold: 3" can't borrow the next item's price
+        if(k+1 < lines.length && lines[k+1].length <= 14){
+          var next = positiveAmounts(lines[k+1]);
+          if(next.length) return next[0].value;
+        }
+      }
+    }
+    // No TOTAL line could be read: biggest amount that isn't cash, change,
+    // a card payment line, a balance, or a gift-card figure
+    var best = null;
+    lines.forEach(function(line){
+      if(NOT_TOTAL_LINE.test(line)) return;
+      if(/\bbalance\b|gift\s*card|loyalty|rewards/i.test(line)) return;
+      positiveAmounts(line).forEach(function(a){
+        if(best === null || a.value > best) best = a.value;
+      });
+    });
+    return best;
+  }
+
+  function findTaxAndSubtotal(lines){
+    var subtotal = null;
+    var tax = null;
+    lines.forEach(function(line){
+      if(subtotal === null && /sub\.?\s?-?\s*total/i.test(line)){
+        var sa = positiveAmounts(line);
+        if(sa.length) subtotal = sa[sa.length-1].value;
+      }
+    });
+    // Sum every tax line (some receipts split Tax 1 / Tax 2). A line that is
+    // the grand total itself is not a tax line, even if it sits near one.
+    var taxSum = 0, taxFound = false;
+    lines.forEach(function(line){
+      if(!/\btax\b/i.test(line)) return;
+      if(/sub\.?\s?-?\s*total/i.test(line)) return;
+      if(/taxable|non-?tax/i.test(line)) return;
+      var ta = positiveAmounts(line);
+      if(ta.length){ taxSum += ta[ta.length-1].value; taxFound = true; }
+    });
+    if(taxFound) tax = Math.round(taxSum * 100) / 100;
+    return { subtotal: subtotal, tax: tax };
+  }
+
+  var NOT_ITEM_LINE = /(sub\s?-?\s*total|t[o0]ta[l1i]|sales\s*tax|\btax\b|\btip\b|gratuity|\bcash\b|change|tender|balance|amount\s*(due|paid)|visa|master\s?card|amex|discover|\bdebit\b|\bcredit\b|payment|thank|welcome|receipt|invoice|\border\b|store\s*#|\btel\b|phone|www\.|http|survey|savings|you\s*saved|discount|coupon|loyalty|points|\bcard\b|auth|approval|register|cashier|manager)/i;
+
+  function cleanItemName(raw){
+    var s = String(raw || "").replace(/\s+/g, " ").trim();
+    if(!s) return "";
+    var tokens = s.split(" ");
+    // Strip leading tax-flag / OCR junk: the receipt prints a lone "T" in its
+    // own column beside each item, and OCR mangles it into stray tokens like
+    // T, F, A, fF, IE, Lt. Drop leading tokens until the first real word of
+    // 3+ letters. Short words later in the name (e.g. "2Pk" at the end) are
+    // left untouched.
+    while(tokens.length > 1){
+      var letterCount = (tokens[0].match(/[A-Za-z]/g) || []).length;
+      if(letterCount >= 3) break;
+      tokens.shift();
+    }
+    return tokens.join(" ");
+  }
+
+  function parseLineItems(lines, total){
+    var items = [];
+    lines.forEach(function(line){
+      if(items.length >= 40) return;
+      if(NOT_ITEM_LINE.test(line)) return;
+      var amts = positiveAmounts(line);
+      if(!amts.length) return;
+      var price = amts[amts.length-1].value;
+      if(total != null && price > total * 1.02) return;
+      // Item name = the line with its trailing price (and flag letter) stripped
+      var name = line.replace(/\$?\s*\d{1,3}(?:,\d{3})*\.\d{2}\s*[A-Za-z]?\s*-?\s*$/, "");
+      name = name.replace(/^\s*\d+\s*[@xX]\s*\$?\s*\d+\.\d{2}\s+/, ""); // "2 @ 1.50 " quantity prefix
+      name = name.replace(/\s+\d+\s*[@xX]\s*\$?\s*\d+\.\d{2}\s*$/, ""); // "Candles 2 @ 3.50" quantity suffix
+      name = name.replace(/[*#]+/g, " ").replace(/\s+/g, " ").trim();
+      name = cleanItemName(name);
+      var letters = (name.match(/[A-Za-z]/g) || []).length;
+      if(name.length < 2 || letters < 2) return;
+      if(/^\d{1,2}[\/\-]\d{1,2}/.test(name)) return; // date-led line, not an item
+      items.push({ name: cleanVendorLine(name).slice(0, 42), price: price, selected: false });
+    });
+    return items;
+  }
+
+  function parseReceiptText(raw){
+    var text = raw || "";
+    var lines = text.split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean);
+    var result = { vendor:null, amount:null, date:null, items:[], tax:null, subtotal:null };
+
+    // Vendor: known store anywhere wins
+    for(var i=0;i<KNOWN_STORES.length;i++){
+      if(KNOWN_STORES[i].re.test(text)){ result.vendor = KNOWN_STORES[i].name; break; }
+    }
+    if(!result.vendor){
+      var skip = /(receipt|welcome|thank|invoice|order|store\s*#|tel|phone|www\.|http|\.com|street|\bst\b|\bave\b|\bblvd\b|\broad\b|\brd\b|suite|manager|cashier|survey)/i;
+      for(var j=0;j<Math.min(lines.length,7);j++){
+        var line = lines[j];
+        var letters = (line.match(/[A-Za-z]/g)||[]).length;
+        if(line.length >= 3 && line.length <= 38 && letters >= 3 && !skip.test(line) && !/\d{3,}/.test(line)){
+          // skip lines that are mostly a date or amount
+          if(amountsIn(line).length && letters < 6) continue;
+          result.vendor = cleanVendorLine(line);
+          if(result.vendor) break;
+        }
+      }
+    }
+
+    result.amount = findTotal(lines);
+    result.date = parseDate(text);
+    var ts = findTaxAndSubtotal(lines);
+    result.subtotal = ts.subtotal;
+    result.tax = ts.tax;
+    result.items = parseLineItems(lines, result.amount);
+    return result;
+  }
+
+  function applyAutofill(data){
+    var filled = [];
+    if(data.vendor){
+      $("fVendor").value = data.vendor;
+      markFilled("fVendor","tagVendor");
+      filled.push("<strong>Store:</strong> " + escapeHtml(data.vendor));
+    }
+    if(data.amount != null && !isNaN(data.amount)){
+      $("fAmount").value = data.amount.toFixed(2);
+      markFilled("fAmount","tagAmount");
+      filled.push("<strong>Amount:</strong> " + money(data.amount));
+    }
+    if(data.date){
+      $("fDate").value = data.date;
+      markFilled("fDate","tagDate");
+      filled.push("<strong>Date:</strong> " + fmtDate(data.date));
+    }
+    return filled;
+  }
+
+  // ---- Line-item picking ----
+  var currentItems = [];
+  var detectedTotal = null;
+  var detectedTax = null;
+  var detectedSubtotal = null;
+
+  function round2(n){ return Math.round(n * 100) / 100; }
+
+  function selectedItems(){
+    return currentItems.filter(function(i){ return i.selected; });
+  }
+  function selectedSum(){
+    return selectedItems().reduce(function(t, i){ return t + i.price; }, 0);
+  }
+  function allItemsSum(){
+    return currentItems.reduce(function(t, i){ return t + i.price; }, 0);
+  }
+  // The base the tax is spread over: the subtotal printed on the receipt
+  // when we could read it, otherwise the sum of the items we could read.
+  function taxBase(){
+    if(detectedSubtotal != null && detectedSubtotal > 0) return detectedSubtotal;
+    var s = allItemsSum();
+    return s > 0 ? s : null;
+  }
+  // The receipt's total tax: the tax line(s) when read; otherwise, when we
+  // have both a printed subtotal and a total, the difference between them.
+  function totalTax(){
+    if(detectedTax != null) return detectedTax;
+    if(detectedSubtotal != null && detectedTotal != null && detectedTotal > detectedSubtotal){
+      return round2(detectedTotal - detectedSubtotal);
+    }
+    return null;
+  }
+  // Proportional tax share for the picked items: picked price ÷ receipt
+  // subtotal × total tax. Picking every item returns the full tax, so the
+  // amount lands back on the receipt total.
+  function taxShareFor(pickedSum, pickedCount){
+    if(!pickedCount || pickedSum <= 0) return 0;
+    var tax = totalTax();
+    if(tax == null || tax <= 0) return 0;
+    if(pickedCount === currentItems.length && detectedTotal != null){
+      var rest = round2(detectedTotal - pickedSum);
+      if(rest >= 0) return rest;
+    }
+    var base = taxBase();
+    if(base == null || base <= 0) return 0;
+    return round2(pickedSum / base * tax);
+  }
+  function selectionBreakdown(){
+    var sel = selectedItems();
+    var sub = selectedSum();
+    var share = taxShareFor(sub, sel.length);
+    return { count: sel.length, subtotal: sub, taxShare: share, total: round2(sub + share) };
+  }
+  function renderItems(){
+    var panel = $("itemsPanel");
+    var list = $("itemsList");
+    list.innerHTML = "";
+    if(!currentItems.length){ panel.hidden = true; return; }
+    panel.hidden = false;
+    currentItems.forEach(function(item){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "item-row";
+      b.setAttribute("aria-pressed", item.selected ? "true" : "false");
+      b.innerHTML = '<span class="item-check" aria-hidden="true"></span><span class="item-name">' + escapeHtml(item.name) + '</span><span class="item-price">' + money(item.price) + '</span>';
+      b.addEventListener("click", function(){
+        item.selected = !item.selected;
+        b.setAttribute("aria-pressed", item.selected ? "true" : "false");
+        syncAmountFromItems();
+        updateItemsTotal();
+      });
+      list.appendChild(b);
+    });
+    updateItemsTotal();
+  }
+  function syncAmountFromItems(){
+    var sel = selectedItems();
+    if(sel.length){
+      $("fAmount").value = selectionBreakdown().total.toFixed(2);
+      $("fAmount").classList.add("autofilled");
+      $("tagAmount").textContent = "From items + tax";
+      $("tagAmount").classList.add("show");
+    } else if(detectedTotal != null){
+      $("fAmount").value = detectedTotal.toFixed(2);
+      $("tagAmount").textContent = "Auto-filled";
+    } else {
+      $("fAmount").value = "";
+      $("fAmount").classList.remove("autofilled");
+      $("tagAmount").classList.remove("show");
+      $("tagAmount").textContent = "Auto-filled";
+    }
+  }
+  function updateItemsTotal(){
+    var el = $("itemsTotal");
+    if(!currentItems.length){ el.textContent = ""; return; }
+    var sel = selectedItems();
+    if(sel.length){
+      var b = selectionBreakdown();
+      if(b.taxShare > 0){
+        el.innerHTML = "<strong>" + b.count + (b.count === 1 ? " item" : " items") + " picked — amount set to " + money(b.total) + ".</strong> That's " + money(b.subtotal) + " of items + " + money(b.taxShare) + " of the receipt's " + (totalTax() != null ? money(totalTax()) + " " : "") + "tax, split proportionally by price so the tax counts with these items. Tap an item again to un-pick it.";
+      } else if(totalTax() != null && totalTax() > 0){
+        el.innerHTML = "<strong>" + b.count + (b.count === 1 ? " item" : " items") + " picked — amount set to " + money(b.total) + ".</strong> Tap an item again to un-pick it.";
+      } else {
+        el.innerHTML = "<strong>" + b.count + (b.count === 1 ? " item" : " items") + " picked — amount set to " + money(b.total) + ".</strong> We couldn't read a tax line on this receipt, so no tax was added to the picked items. Tap an item again to un-pick it.";
+      }
+    } else {
+      el.textContent = "Nothing picked — the amount stays the full receipt total" + (detectedTotal != null ? " (" + money(detectedTotal) + ")" : "") + ".";
+    }
+  }
+  function clearItems(){
+    currentItems = [];
+    detectedTotal = null;
+    detectedTax = null;
+    detectedSubtotal = null;
+    $("itemsPanel").hidden = true;
+    $("itemsList").innerHTML = "";
+    $("itemsTotal").textContent = "";
+  }
+
+  function runOcr(file){
+    clearFilled();
+    if(typeof Tesseract === "undefined"){
+      setOcr("error","Couldn't start the reader","The auto-read tool didn't load — check your connection and try the photo again, or just fill in the boxes below by hand. The photo itself is still attached.", null);
+      $("previewText").innerHTML = "<strong>Photo attached.</strong><br>Fill in the boxes below — auto-read wasn't available this time.";
+      return;
+    }
+    ocrBusy = true;
+    $("saveBtn").textContent = "Reading receipt… you can still save anytime";
+    setOcr("reading","Reading your receipt…","Looking for the store name, the total, and the date. First read on a new phone can take a little longer while the reader warms up.", 0.02);
+    $("previewText").innerHTML = "<strong>Photo attached — reading it now.</strong><br>Hang tight, we're filling in what we can read…";
+
+    Tesseract.recognize(file, "eng", {
+      logger: function(m){
+        if(m.status === "recognizing text" && typeof m.progress === "number"){
+          setOcr("reading","Reading your receipt…", null, Math.max(0.05, m.progress));
+        } else if(m.status){
+          var label = m.status.indexOf("load") === 0 ? "Loading the reader…" : "Reading your receipt…";
+          setOcr("reading", label, null, 0.05);
+        }
+      }
+    }).then(function(res){
+      ocrBusy = false;
+      $("saveBtn").textContent = "Save receipt";
+      var text = (res && res.data && res.data.text) ? res.data.text : "";
+      var data = parseReceiptText(text);
+      var filled = applyAutofill(data);
+      detectedTotal = data.amount;
+      detectedTax = (data.tax != null && !isNaN(data.tax)) ? data.tax : null;
+      detectedSubtotal = (data.subtotal != null && !isNaN(data.subtotal)) ? data.subtotal : null;
+      currentItems = data.items || [];
+      renderItems();
+      var itemsNote = currentItems.length ? " We also listed the items it printed below the reader — if only some of them belong in this bucket, tap just those and the amount follows, including their proportional share of the tax." : "";
+      if(filled.length === 3){
+        setOcr("done","Got it — filled in for you ✓", filled.join(" &nbsp;·&nbsp; ") + "<br>Give the amount a quick check against the <strong>TOTAL</strong> line on the paper before you save — then just pick your bucket." + itemsNote, 1);
+        $("previewText").innerHTML = "<strong>Photo attached — all filled in.</strong><br>Check the gold-highlighted boxes below, pick a bucket, and save.";
+      } else if(filled.length > 0){
+        var missing = [];
+        if(!data.vendor) missing.push("store");
+        if(data.amount == null) missing.push("amount");
+        if(!data.date) missing.push("date");
+        setOcr("partial","Partly read — a little help needed", filled.join(" &nbsp;·&nbsp; ") + "<br>Couldn't quite read the " + missing.join(" and ") + " — add " + (missing.length>1?"those":"that one") + " by hand below." + itemsNote, 1);
+        $("previewText").innerHTML = "<strong>Photo attached — partly filled in.</strong><br>Gold boxes are what we read. The rest needs a quick type-in.";
+      } else {
+        setOcr("error","Couldn't read this one clearly","No store, total, or date jumped out. A flatter photo in brighter light — filling the frame, no shadow across it — usually fixes it. Or just type it in below; the photo is still saved with the receipt.", null);
+        $("previewText").innerHTML = "<strong>Photo attached.</strong><br>We couldn't read it clearly, so fill in the boxes below — or retake it flatter and brighter.";
+      }
+      // Nudge the form into view so she sees the filled boxes
+      setTimeout(function(){
+        var y = $("receiptForm").getBoundingClientRect().top + window.scrollY - 12;
+        window.scrollTo({top:y, behavior:"smooth"});
+      }, 250);
+    }).catch(function(){
+      ocrBusy = false;
+      $("saveBtn").textContent = "Save receipt";
+      setOcr("error","Reading didn't work this time","Something hiccuped while reading the photo. Your photo is still attached — fill in the boxes below by hand, or remove it and try again.", null);
+      $("previewText").innerHTML = "<strong>Photo attached.</strong><br>Fill in the boxes below — auto-read hit a snag.";
+    });
+  }
+
+  // Photo handling
+  function handleFile(file){
+    if(!file) return;
+    if(photoURL) URL.revokeObjectURL(photoURL);
+    photoURL = URL.createObjectURL(file);
+    $("previewImg").src = photoURL;
+    $("preview").classList.add("show");
+    runOcr(file);
+  }
+  $("cameraBtn").addEventListener("click", function(){ $("fileInput").click(); });
+  $("uploadBtn").addEventListener("click", function(){ $("fileInput2").click(); });
+  $("fileInput").addEventListener("change", function(e){ handleFile(e.target.files[0]); e.target.value=""; });
+  $("fileInput2").addEventListener("change", function(e){ handleFile(e.target.files[0]); e.target.value=""; });
+  $("removePhoto").addEventListener("click", function(){
+    if(photoURL) URL.revokeObjectURL(photoURL);
+    photoURL = null;
+    $("preview").classList.remove("show");
+    $("previewImg").removeAttribute("src");
+    hideOcr();
+    clearFilled();
+  });
+
+  function showMsg(text){
+    msg.textContent = text;
+    msg.classList.add("show");
+  }
+  function hideMsg(){ msg.classList.remove("show"); msg.textContent=""; }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    hideMsg();
+    var vendor = $("fVendor").value.trim();
+    var amount = parseFloat($("fAmount").value);
+    var date = $("fDate").value || todayStr();
+    var category = $("fCategory").value;
+    var client = $("fClient").value.trim();
+    var note = $("fNote").value.trim();
+
+    if(isNaN(amount) || amount <= 0){ showMsg("Add the amount from the receipt — that's the one number your CPA needs most."); $("fAmount").focus(); return; }
+    if(!vendor){ showMsg("Add the store name — even a short one like “Target” is enough."); $("fVendor").focus(); return; }
+    if(currentBucket === "client" && !client){ showMsg("Whose job was this for? Add the client name so you know who to bill back."); $("fClient").focus(); return; }
+
+    var picked = selectionBreakdown();
+    receipts.unshift({
+      id: idCounter++,
+      bucket: currentBucket,
+      vendor: vendor,
+      amount: amount,
+      date: date,
+      category: category,
+      client: client,
+      note: note,
+      items: selectedItems().map(function(i){ return i.name; }),
+      itemsSubtotal: picked.count ? picked.subtotal : null,
+      taxShare: picked.count ? picked.taxShare : null,
+      photo: photoURL
+    });
+    saveEntries();
+    photoURL = null;
+    $("preview").classList.remove("show");
+    $("previewImg").removeAttribute("src");
+    hideOcr();
+    clearFilled();
+
+    $("fVendor").value = ""; $("fAmount").value = ""; $("fClient").value = ""; $("fNote").value = "";
+    $("fDate").value = todayStr();
+    render();
+    showToast("Saved to " + LABELS[currentBucket] + ". Totals updated below.");
+    document.querySelector(".totals").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  var filterBtns = document.querySelectorAll(".filter");
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      currentFilter = btn.getAttribute("data-filter");
+      filterBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      render();
+    });
+  });
+
+  function fmtDate(iso){
+    var parts = iso.split("-");
+    if(parts.length !== 3) return iso;
+    var d = new Date(Number(parts[0]), Number(parts[1])-1, Number(parts[2]));
+    return d.toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"});
+  }
+
+  function render(){
+    var sums = {client:0, business:0, personal:0};
+    var counts = {client:0, business:0, personal:0};
+    receipts.forEach(function(r){ sums[r.bucket] += r.amount; counts[r.bucket]++; });
+    $("totalClient").textContent = money(sums.client);
+    $("totalBusiness").textContent = money(sums.business);
+    $("totalPersonal").textContent = money(sums.personal);
+    $("countClient").textContent = counts.client + (counts.client===1?" receipt":" receipts") + " · clients owe you this back at cost";
+    $("countBusiness").textContent = counts.business + (counts.business===1?" receipt":" receipts") + " · this lowers your Space Shift profit";
+    $("countPersonal").textContent = counts.personal + (counts.personal===1?" receipt":" receipts") + " · tracked for you, not for taxes";
+    $("listSub").textContent = receipts.length === 0
+      ? "Nothing snapped yet. Your first one takes about 10 seconds."
+      : receipts.length + (receipts.length===1?" receipt":" receipts") + " snapped · " + money(sums.client + sums.business + sums.personal) + " total";
+
+    var list = $("receiptList");
+    list.innerHTML = "";
+    var visible = receipts.filter(function(r){ return currentFilter==="all" || r.bucket===currentFilter; });
+    $("emptyState").style.display = visible.length ? "none" : "block";
+    if(visible.length === 0 && receipts.length > 0){
+      $("emptyState").innerHTML = "<strong>Nothing in this pile yet</strong>Try a different filter above, or snap a receipt for this bucket.";
+    } else if(receipts.length === 0){
+      $("emptyState").innerHTML = "<strong>No receipts here yet</strong>Next time you buy something — for a client, for Space Shift, or for home — snap it before the paper fades in your purse.";
+    }
+    visible.forEach(function(r){
+      var el = document.createElement("div");
+      el.className = "receipt";
+      var left;
+      if(r.photo){
+        left = '<img class="thumb" alt="Receipt photo for ' + escapeHtml(r.vendor) + '">';
+      } else {
+        left = '<div class="no-thumb" aria-hidden="true">' + escapeHtml(r.vendor.charAt(0).toUpperCase() || "R") + '</div>';
+      }
+      var meta = fmtDate(r.date) + " · " + escapeHtml(r.category) + (r.bucket==="client" && r.client ? " · for " + escapeHtml(r.client) : "");
+      el.innerHTML = left +
+        '<div><h3>' + escapeHtml(r.vendor) + ' <span class="chip ' + r.bucket + '">' + LABELS[r.bucket] + '</span></h3>' +
+        '<p class="meta">' + meta + '</p>' +
+        (r.items && r.items.length ? '<p class="meta">Counting only: ' + r.items.map(escapeHtml).join(" · ") + (r.taxShare ? ' — includes ' + money(r.taxShare) + ' tax share' : '') + '</p>' : '') +
+        (r.note ? '<p class="note">' + escapeHtml(r.note) + '</p>' : '') +
+        '</div>' +
+        '<div class="r-amount"><strong>' + money(r.amount) + '</strong><button type="button">Remove</button></div>';
+      if(r.photo){ el.querySelector("img.thumb").src = r.photo; }
+      el.querySelector("button").addEventListener("click", function(){
+        receipts = receipts.filter(function(x){ return x.id !== r.id; });
+        if(r.photo) URL.revokeObjectURL(r.photo);
+        saveEntries();
+        render();
+      });
+      list.appendChild(el);
+    });
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  var toastTimer = null;
+  function showToast(text){
+    var t = $("toast");
+    t.textContent = text;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 4000);
+  }
+
+  function csvCell(v){
+    v = String(v == null ? "" : v);
+    return '"' + v.replace(/"/g, '""') + '"';
+  }
+  $("exportBtn").addEventListener("click", function(){
+    if(receipts.length === 0){ showToast("Snap at least one receipt first — then this button gives your CPA the whole list."); return; }
+    var rows = [["Date","Store","Amount","Bucket","Category","Client","Note","Items counted","Items subtotal (before tax)","Tax share included in amount"]];
+    var sorted = receipts.slice().sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+    sorted.forEach(function(r){
+      rows.push([r.date, r.vendor, r.amount.toFixed(2), LABELS[r.bucket], r.category, r.client || "", r.note || "", (r.items && r.items.length ? r.items.join("; ") : ""), (r.itemsSubtotal != null ? r.itemsSubtotal.toFixed(2) : ""), (r.taxShare != null ? r.taxShare.toFixed(2) : "")]);
+    });
+    var sums = {client:0, business:0, personal:0};
+    receipts.forEach(function(r){ sums[r.bucket] += r.amount; });
+    rows.push([]);
+    rows.push(["TOTALS","","","","","","","","",""]);
+    rows.push(["","Client — bill back", sums.client.toFixed(2),"","","","","","",""]);
+    rows.push(["","Business deductions", sums.business.toFixed(2),"","","","","","",""]);
+    rows.push(["","Personal", sums.personal.toFixed(2),"","","","","","",""]);
+    var csv = rows.map(function(row){ return row.map(csvCell).join(","); }).join("\r\n");
+    var blob = new Blob([csv], {type:"text/csv"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "receipt-snap-export.csv";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    showToast("Downloaded — that's the file to hand your CPA.");
+  });
+
+  $("copyBtn").addEventListener("click", function(){
+    if(receipts.length === 0){ showToast("Snap at least one receipt first — then you can copy your totals."); return; }
+    var sums = {client:0, business:0, personal:0};
+    var counts = {client:0, business:0, personal:0};
+    receipts.forEach(function(r){ sums[r.bucket] += r.amount; counts[r.bucket]++; });
+    var text = "Receipt Snap totals\n" +
+      "Client (bill back at cost): " + money(sums.client) + " — " + counts.client + " receipts\n" +
+      "Business deductions: " + money(sums.business) + " — " + counts.business + " receipts\n" +
+      "Personal: " + money(sums.personal) + " — " + counts.personal + " receipts";
+    function done(){ showToast("Totals copied — paste them anywhere, like a note to your CPA."); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  loadEntries();
+  render();
+})();
+</script>
+</body>
+</html>
