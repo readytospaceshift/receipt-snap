@@ -288,6 +288,12 @@
       <h2 id="snap-h">Add a receipt</h2>
       <p>Flat receipts in a well-lit area read best.</p>
     </div>
+    <div class="drive-box" id="driveBox">
+      <h3 class="drive-h">Google Drive backup</h3>
+      <button type="button" class="btn btn-ghost drive-btn" id="driveConnectBtn">Connect Google Drive</button>
+      <p class="drive-status" id="driveStatus" hidden><span>Drive connected ✓ — photos save to your “Receipt Snap” folder.</span><button type="button" class="drive-link" id="driveSyncBtn" hidden>Sync now</button><button type="button" class="drive-link" id="driveDisconnectBtn">Disconnect</button></p>
+      <p class="drive-note" id="driveNote">Connect once. Photos auto-save to a “Receipt Snap” folder in your Drive, so you can toss the paper.</p>
+    </div>
     <div class="snap-actions">
       <button type="button" class="btn btn-camera" id="cameraBtn">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h2.2l1.6-2.4A1 1 0 0 1 8.6 5h6.8a1 1 0 0 1 .8.6L17.8 8H20a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="14" r="3.6" stroke="currentColor" stroke-width="1.8"/></svg>
@@ -298,12 +304,6 @@
     <input type="file" id="fileInput" accept="image/*" capture="environment" hidden>
     <input type="file" id="fileInput2" accept="image/*" hidden>
 
-    <div class="drive-box" id="driveBox">
-      <h3 class="drive-h">Google Drive backup</h3>
-      <button type="button" class="btn btn-ghost drive-btn" id="driveConnectBtn">Connect Google Drive</button>
-      <p class="drive-status" id="driveStatus" hidden><span>Drive connected ✓ — photos save to your “Receipt Snap” folder.</span><button type="button" class="drive-link" id="driveSyncBtn" hidden>Sync now</button><button type="button" class="drive-link" id="driveDisconnectBtn">Disconnect</button></p>
-      <p class="drive-note" id="driveNote">Connect once. Photos auto-save to a “Receipt Snap” folder in your Drive, so you can toss the paper.</p>
-    </div>
 
     <div class="preview" id="preview">
       <img id="previewImg" alt="Photo of the receipt you just added">
