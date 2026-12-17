@@ -24,9 +24,9 @@
     --line:#E7DCC8;
     --brown:#5C3D2E;
     --brown2:#3E2A1F;
-    --gold:#B9975B;
-    --gold-dark:#8C6F3A;
-    --gold-soft:#F1E3C3;
+    --gold:#B5502A;
+    --gold-dark:#96421F;
+    --gold-soft:#F7E2D4;
     --client:#9A5B1F;
     --client-bg:#FDF0DC;
     --biz:#556B2F;
@@ -46,11 +46,11 @@
       --ink:#F5EBDC;
       --muted:#C9B8A3;
       --line:#453729;
-      --brown:#D8B98A;
+      --brown:#D89B77;
       --brown2:#F5EBDC;
-      --gold:#C9A86A;
-      --gold-dark:#E3C88F;
-      --gold-soft:#3A2E1E;
+      --gold:#CD7046;
+      --gold-dark:#E59A6E;
+      --gold-soft:#432A1C;
       --client:#E8B07A;
       --client-bg:#3A2A18;
       --biz:#B5C98A;
@@ -83,18 +83,19 @@
   .hero h1 em{font-style:italic; color:var(--gold-dark)}
   .hero p.lede{font-size:1.08rem; color:var(--muted); max-width:58ch; margin:0}
   .hero p.lede strong{color:var(--ink)}
-  .steps{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
-  .step{display:inline-flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:8px 13px 8px 8px; font-size:.9rem; font-weight:600}
-  .step b{width:26px;height:26px;border-radius:50%;background:var(--brown);color:#FFF6E6;display:grid;place-items:center;font-size:.85rem;flex:0 0 auto}
-  @media (prefers-color-scheme: dark){ .step b{background:var(--gold); color:#241A0E} }
+  .steps{display:block; margin-top:18px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:4px 18px; box-shadow:var(--shadow)}
+  .step{display:flex; align-items:center; gap:13px; padding:12px 0; font-size:.95rem; font-weight:500; color:var(--muted)}
+  .step + .step{border-top:1px solid var(--line)}
+  .step b{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold-dark);display:grid;place-items:center;font-size:.85rem;font-weight:700;flex:0 0 auto;font-family:"Libre Baskerville",serif}
+  .step strong{color:var(--ink); font-weight:700}
   .answer{
-    margin-top:22px; background:var(--brown2); color:#FFF7E8; border-radius:var(--radius);
-    padding:22px; box-shadow:var(--shadow);
+    margin-top:16px; background:var(--brown2); color:#FFF7E8; border-radius:14px;
+    padding:12px 16px; box-shadow:none;
   }
   @media (prefers-color-scheme: dark){ .answer{background:#332619; border:1px solid var(--line)} }
-  .answer h2{font-family:"Libre Baskerville",serif; margin:0 0 6px; font-size:1.35rem; line-height:1.25}
+  .answer h2{font-family:"Libre Baskerville",serif; margin:0 0 6px; font-size:.98rem; line-height:1.3; font-weight:400}
   .answer .short{font-size:1.02rem; margin:0 0 16px; opacity:.92}
-  .answer .short strong{color:#F1D492}
+  .answer .short strong{color:#EBA87E}
   .compare{display:grid; grid-template-columns:1fr 1fr; gap:12px}
   @media(max-width:640px){ .compare{grid-template-columns:1fr} }
   .compare article{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:14px; padding:16px}
@@ -107,7 +108,7 @@
   .answer summary{cursor:pointer; list-style:none}
   .answer summary::-webkit-details-marker{display:none}
   .answer summary h2{margin:0; padding-right:30px; position:relative}
-  .answer summary h2::after{content:"▾"; position:absolute; right:2px; top:0; color:#F1D492; transition:transform .2s ease}
+  .answer summary h2::after{content:"▾"; position:absolute; right:2px; top:0; color:#EBA87E; transition:transform .2s ease}
   .answer[open] summary h2::after{transform:rotate(180deg)}
   .answer-body{margin-top:12px; font-size:.85rem}
   .answer-body .short{font-size:.9rem}
@@ -364,9 +365,9 @@
     <h1>Snap it. Sort it. <em>Stop dreading taxes.</em></h1>
     <p class="lede">At the register, take <strong>one photo</strong> — Receipt Snap now <strong>reads the store, total, and date off the picture</strong> and fills them in for you. You just check it, pick <strong>one bucket</strong>, and save. That's the whole habit.</p>
     <div class="steps" aria-label="How it works">
-      <span class="step"><b>1</b> Snap — we read the receipt</span>
-      <span class="step"><b>2</b> Check it — tap items if only some count</span>
-      <span class="step"><b>3</b> Export it for your CPA</span>
+      <span class="step"><b>1</b><span><strong>Snap</strong> — we read the receipt</span></span>
+      <span class="step"><b>2</b><span><strong>Check it</strong> — tap items if only some count</span></span>
+      <span class="step"><b>3</b><span><strong>Export it</strong> — for your CPA</span></span>
     </div>
   </section>
 
