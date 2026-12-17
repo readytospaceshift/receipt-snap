@@ -132,15 +132,15 @@
   .btn-ghost{background:var(--card2); color:var(--ink); border:1.5px solid var(--line)}
   .btn-brown{background:var(--gold); color:#F5EEEC; width:100%; font-size:1.02rem}
   .btn-small{padding:10px 14px; font-size:.92rem; border-radius:12px}
-  .drive-box{margin:14px 20px 0; border:2px solid var(--gold); border-radius:16px; background:var(--gold-soft); padding:16px}
-  .drive-h{font-family:"Libre Baskerville",serif; margin:0 0 10px; font-size:1.12rem; line-height:1.25; color:var(--gold-light)}
+  .drive-box{margin:12px 20px 0; border:2px solid var(--gold); border-radius:16px; background:var(--gold-soft); padding:12px 14px}
+  .drive-h{font-family:"Libre Baskerville",serif; margin:0 0 8px; font-size:1rem; line-height:1.25; color:var(--gold-light)}
   .keep-phone{display:flex; align-items:center; gap:8px; margin-top:10px; font-size:.9rem; font-weight:600; cursor:pointer}
   .keep-phone input{width:18px; height:18px; accent-color:var(--gold); flex:0 0 auto}
   .drive-btn{width:100%; background:var(--gold-dark); color:#2A1608; border:0; padding:16px; font-size:1.05rem; box-shadow:0 6px 16px rgba(0,0,0,.30)}
   #driveConnectBtn[hidden], #driveStatus[hidden], #driveSyncBtn[hidden]{display:none}
   .drive-status{margin:0; font-size:.92rem; font-weight:700; display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px}
   .drive-link{background:none; border:0; color:var(--gold-dark); font:inherit; font-size:.86rem; font-weight:700; cursor:pointer; padding:6px 2px; text-decoration:underline}
-  .drive-note{margin:8px 0 0; font-size:.85rem; color:var(--muted); line-height:1.45}
+  .drive-note{margin:6px 0 0; font-size:.82rem; color:var(--muted); line-height:1.4}
   .preview{display:none; padding:14px 20px 0; align-items:flex-start; gap:14px}
   .preview.show{display:flex}
   .preview img{width:76px;height:76px;object-fit:cover;border-radius:12px;border:1px solid var(--line); flex:0 0 auto}
@@ -299,10 +299,10 @@
     <input type="file" id="fileInput2" accept="image/*" hidden>
 
     <div class="drive-box" id="driveBox">
-      <h3 class="drive-h">Back up your receipts to Google Drive</h3>
+      <h3 class="drive-h">Google Drive backup</h3>
       <button type="button" class="btn btn-ghost drive-btn" id="driveConnectBtn">Connect Google Drive</button>
-      <p class="drive-status" id="driveStatus" hidden><span>Drive connected ✓ — photos save automatically to your “Receipt Snap” folder.</span><button type="button" class="drive-link" id="driveSyncBtn" hidden>Sync now</button><button type="button" class="drive-link" id="driveDisconnectBtn">Disconnect</button></p>
-      <p class="drive-note">Connect once, and all receipt photos automatically save to a folder called Receipt Snap in your Google Drive. No need to keep physical receipts. You also have the option to save a photo directly to your phone after each snap.</p>
+      <p class="drive-status" id="driveStatus" hidden><span>Drive connected ✓ — photos save to your “Receipt Snap” folder.</span><button type="button" class="drive-link" id="driveSyncBtn" hidden>Sync now</button><button type="button" class="drive-link" id="driveDisconnectBtn">Disconnect</button></p>
+      <p class="drive-note" id="driveNote">Connect once. Photos auto-save to a “Receipt Snap” folder in your Drive, so you can toss the paper.</p>
     </div>
 
     <div class="preview" id="preview">
@@ -873,6 +873,7 @@
     var btn = $("driveConnectBtn"), status = $("driveStatus"), syncBtn = $("driveSyncBtn");
     if(!btn || !status) return;
     var connected = driveConnected();
+    var note = $("driveNote"); if(note) note.hidden = connected;
     btn.hidden = connected;
     status.hidden = !connected;
     if(syncBtn){
